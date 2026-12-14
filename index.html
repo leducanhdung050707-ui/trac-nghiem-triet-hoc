@@ -1,0 +1,3961 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn Tập Trắc Nghiệm Triết Học Mác - Lênin (270 Câu)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fef2f2',
+              100: '#fee2e2',
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+              800: '#991b1b',
+              900: '#7f1d1d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Tùy chỉnh thanh cuộn và hiệu ứng chuyển mượt */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.5); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.8); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-brand-600 selection:text-white">
+
+  <!-- Header cố định -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-amber-600 flex items-center justify-center text-white font-extrabold text-lg shadow-md shrink-0">
+          MLN
+        </div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg leading-tight text-slate-900 dark:text-white">Triết Học Mác - Lênin</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Ngân hàng 270 câu hỏi ôn thi (9 Bài)</p>
+        </div>
+      </div>
+
+      <!-- Thống kê nhanh trên Header -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden md:flex items-center gap-3 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl text-xs font-medium">
+          <span class="text-slate-600 dark:text-slate-300">Đã làm: <strong id="stat-done" class="text-slate-900 dark:text-white">0/270</strong></span>
+          <span class="text-slate-300 dark:text-slate-600">|</span>
+          <span class="text-emerald-600 dark:text-emerald-400">Đúng: <strong id="stat-correct">0</strong></span>
+          <span class="text-rose-600 dark:text-rose-400">Sai: <strong id="stat-wrong">0</strong></span>
+          <span class="bg-brand-600 text-white px-2 py-0.5 rounded-lg font-bold" id="stat-rate">0%</span>
+        </div>
+
+        <!-- Nút chuyển Dark/Light Mode -->
+        <button id="theme-toggle" title="Đổi giao diện Sáng/Tối" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thanh chọn Bài (1 -> 9 + Tổng hợp) -->
+    <div class="border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/50">
+      <div id="lesson-tabs" class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <!-- Render bằng JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Thanh công cụ lọc & tìm kiếm -->
+  <div class="max-w-6xl w-full mx-auto px-4 pt-4 pb-2">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 sm:p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+      <!-- Ô tìm kiếm -->
+      <div class="relative flex-1">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+        <input type="text" id="search-input" placeholder="Tìm nhanh câu hỏi theo từ khóa (vd: vật chất, Lênin, bước nhảy, cơ sở hạ tầng...)" class="w-full pl-10 pr-8 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-950 focus:outline-none transition">
+        <button id="clear-search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs font-bold px-1.5 py-0.5">✕</button>
+      </div>
+
+      <!-- Bộ lọc trạng thái & Hành động -->
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="filter-status" class="text-xs sm:text-sm font-medium px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:outline-none cursor-pointer">
+          <option value="all">Tất cả câu hỏi</option>
+          <option value="unanswered">Chưa làm</option>
+          <option value="wrong">Chỉ xem câu làm SAI</option>
+          <option value="correct">Chỉ xem câu làm ĐÚNG</option>
+        </select>
+
+        <button id="btn-shuffle" class="text-xs sm:text-sm font-medium px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+          <span>Trộn ngẫu nhiên</span>
+        </button>
+
+        <button id="btn-reset-lesson" class="text-xs sm:text-sm font-medium px-3 py-2 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-900/60 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+          <span>Làm lại mục này</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thanh tiến độ của Bài đang chọn -->
+    <div class="mt-3 bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div>
+          <h2 id="current-lesson-title" class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Bài 1: Khái luận về Triết học và Triết học Mác - Lênin</h2>
+          <p id="current-lesson-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Hiển thị 30 câu hỏi</p>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Đã làm: <span id="lesson-done">0/30</span></span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400">Đúng: <span id="lesson-correct">0</span></span>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400">Sai: <span id="lesson-wrong">0</span></span>
+        </div>
+      </div>
+      <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex">
+        <div id="bar-correct" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+        <div id="bar-wrong" class="bg-rose-500 h-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Danh sách câu hỏi -->
+  <main id="questions-container" class="max-w-6xl w-full mx-auto px-4 py-3 flex-1 space-y-4">
+    <!-- Render câu hỏi bằng JS -->
+  </main>
+
+  <!-- Modal xác nhận Reset (thay thế confirm()) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-in">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Xác nhận xóa kết quả làm bài?</h3>
+      <p id="confirm-modal-text" class="text-sm text-slate-600 dark:text-slate-300 mb-5">Toàn bộ đáp án bạn đã chọn trong phần này sẽ được đặt lại từ đầu.</p>
+      <div class="flex justify-end gap-2.5">
+        <button id="modal-cancel" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">Hủy</button>
+        <button id="modal-confirm" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition">Đồng ý làm lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nút cuộn lên đầu trang -->
+  <button id="scroll-top" title="Lên đầu trang" class="fixed bottom-5 right-5 z-20 p-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white shadow-lg opacity-0 pointer-events-none transition-all duration-200">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+  </button>
+
+  <footer class="max-w-6xl w-full mx-auto px-4 py-6 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200/70 dark:border-slate-800/70 mt-8">
+    Ứng dụng ôn tập Triết học Mác - Lênin • Dữ liệu chuẩn hóa 270 câu (Bài 1 – Bài 9) • Tự động lưu tiến độ học tập trên trình duyệt.
+  </footer>
+
+<script>
+/**
+ * CƠ SỞ DỮ LIỆU 270 CÂU HỎI TRIẾT HỌC MÁC - LÊNIN (9 BÀI x 30 CÂU)
+ * Các loại câu hỏi:
+ * - 'single': Trắc nghiệm chọn 1 đáp án đúng (answer: index)
+ * - 'multi': Trắc nghiệm chọn nhiều đáp án đúng (selectCount: 2|3, answers: [indices])
+ * - 'tf': Câu hỏi Đúng/Sai nhiều ý nhỏ (items: [{ text, answer: 'Đúng'|'Sai' }])
+ * - 'match': Câu hỏi Kéo thả / Ghép nối / Điền khuyết (pool: [...], pairs: [{ prompt, answer }])
+ */
+const LESSONS = [
+  { id: 1, short: "Bài 1", title: "Bài 1: Khái luận về Triết học và Triết học Mác - Lênin" },
+  { id: 2, short: "Bài 2", title: "Bài 2: Vật chất và Ý thức" },
+  { id: 3, short: "Bài 3", title: "Bài 3: Mối quan hệ biện chứng giữa Vật chất và Ý thức" },
+  { id: 4, short: "Bài 4", title: "Bài 4: Hai nguyên lý & Các cặp phạm trù cơ bản của Phép biện chứng duy vật" },
+  { id: 5, short: "Bài 5", title: "Bài 5: Các quy luật cơ bản của Phép biện chứng duy vật" },
+  { id: 6, short: "Bài 6", title: "Bài 6: Lý luận nhận thức duy vật biện chứng" },
+  { id: 7, short: "Bài 7", title: "Bài 7: Học thuyết Hình thái kinh tế - xã hội (LLSX - QHSX, CSHT - KTTT)" },
+  { id: 8, short: "Bài 8", title: "Bài 8: Hình thái kinh tế - xã hội & Tồn tại xã hội - Ý thức xã hội" },
+  { id: 9, short: "Bài 9", title: "Bài 9: Giai cấp, Đấu tranh giai cấp và Dân tộc" }
+];
+
+const QUIZ_DATA = [
+  // ==================== BÀI 1 (30 CÂU) ====================
+  {
+    id: "1-1", lesson: 1, num: 1, type: "single",
+    question: "Đối tượng nghiên cứu của triết học là gì?",
+    options: [
+      "Những quy luật vận động của tự nhiên, xã hội",
+      "Những quy luật vận động, phát triển của tự nhiên, xã hội và tư duy",
+      "Những quy luật vận động, phát triển chung nhất của tự nhiên, xã hội và tư duy",
+      "Những quy luật hình thành của xã hội và tư duy"
+    ],
+    answer: 2,
+    note: "Triết học nghiên cứu những quy luật vận động, phát triển chung nhất của tự nhiên, xã hội và tư duy."
+  },
+  {
+    id: "1-2", lesson: 1, num: 2, type: "single",
+    question: "Triết học ra đời từ đâu?",
+    options: [
+      "Từ sự vận động của ý muốn chủ quan của con người",
+      "Từ thực tiễn, do nhu cầu của thực tiễn",
+      "Từ sự sáng tạo của nhà tư tưởng",
+      "Từ sự suy tư của con người về bản thân mình"
+    ],
+    answer: 1,
+    note: "Triết học ra đời từ thực tiễn, do nhu cầu của thực tiễn (nguồn gốc nhận thức và nguồn gốc xã hội)."
+  },
+  {
+    id: "1-3", lesson: 1, num: 3, type: "multi", selectCount: 2,
+    question: "Triết học Mác - Lênin là gì? (Chọn 2 đáp án đúng)",
+    options: [
+      "Là khoa học nghiên cứu những quy luật chung nhất của tự nhiên",
+      "Là khoa học nghiên cứu về con người",
+      "Là thế giới quan và phương pháp luận khoa học, cách mạng của giai cấp công nhân, nhân dân lao động và các lực lượng xã hội tiến bộ trong nhận thức và cải tạo thế giới",
+      "Hệ thống quan điểm duy vật biện chứng về tự nhiên, xã hội và tư duy"
+    ],
+    answers: [2, 3],
+    note: "Triết học Mác - Lênin là hệ thống quan điểm duy vật biện chứng về tự nhiên, xã hội và tư duy; là thế giới quan và phương pháp luận khoa học, cách mạng..."
+  },
+  {
+    id: "1-4", lesson: 1, num: 4, type: "single",
+    question: "Khẳng định nào sau đây về triết học Mác - Lênin là sai?",
+    options: [
+      "Triết học Mác - Lênin kế thừa và cải tạo Phép biện chứng của Hêghen trên cơ sở duy vật",
+      "Triết học Mác - Lênin là sự kết hợp phép biện chứng của Hêghen và chủ nghĩa duy vật của Phoi-ơ-bắc",
+      "Triết học Mác - Lênin có sự thống nhất giữa phương pháp biện chứng và thế giới quan duy vật",
+      "Triết học Mác – Lênin là chủ nghĩa duy vật biện chứng"
+    ],
+    answer: 1,
+    note: "Sai vì C.Mác và Ph.Ăngghen không 'lắp ghép cơ học' mà cải tạo, lọc bỏ hạt nhân hợp lý và phát triển lên tầm cao mới."
+  },
+  {
+    id: "1-5", lesson: 1, num: 5, type: "single",
+    question: "Các hình thức của chủ nghĩa duy tâm là:",
+    options: [
+      "Chủ nghĩa duy tâm chất phác và chủ nghĩa duy tâm siêu hình",
+      "Chủ nghĩa duy tâm siêu hình và chủ nghĩa duy tâm biện chứng",
+      "Chủ nghĩa duy tâm biện chứng và chủ nghĩa duy tâm khách quan",
+      "Chủ nghĩa duy tâm khách quan và chủ nghĩa duy tâm chủ quan"
+    ],
+    answer: 3
+  },
+  {
+    id: "1-6", lesson: 1, num: 6, type: "single",
+    question: "Hình ảnh \"Ông Bụt\" trong các câu truyện cổ tích Việt Nam thể hiện thế giới quan nào trong triết học?",
+    options: [
+      "Thế giới quan cổ đại",
+      "Thế giới quan duy tâm",
+      "Thế giới quan thần thánh",
+      "Thế giới quan thần thoại"
+    ],
+    answer: 3
+  },
+  {
+    id: "1-7", lesson: 1, num: 7, type: "single",
+    question: "Trong sự phát triển của xã hội hiện đại, triết học Mác - Lênin đóng vai trò gì?",
+    options: [
+      "Phân tích xu hướng phát triển của xã hội hiện đại dưới góc nhìn khoa học và cách mạng",
+      "Bảo vệ lợi ích của chủ nghĩa tư bản",
+      "Không thúc đẩy hợp tác giữa các quốc gia",
+      "Hợp thức hóa mọi hình thức hợp tác quốc tế"
+    ],
+    answer: 0
+  },
+  {
+    id: "1-8", lesson: 1, num: 8, type: "tf",
+    question: "Chỉ ra khẳng định nào Đúng, khẳng định nào Sai:",
+    items: [
+      { text: "1) Việc nhận thức và vận dụng lý luận Mác - Lênin một cách giáo điều, xơ cứng không ảnh hưởng đến sự phát triển của chủ nghĩa xã hội thế giới.", answer: "Sai" },
+      { text: "2) Nhận thức và vận dụng triết học Mác - Lênin một cách máy móc, thiếu sáng tạo không phải là nguyên nhân dẫn đến khủng hoảng trong chủ nghĩa xã hội thế giới.", answer: "Sai" },
+      { text: "3) Khẳng định vai trò của triết học Mác - Lênin làm nền tảng tư tưởng cho sự nghiệp đổi mới theo định hướng xã hội chủ nghĩa.", answer: "Đúng" },
+      { text: "4) Triết học Mác - Lênin giúp định hướng phát triển xã hội trong điều kiện cuộc cách mạng khoa học và công nghệ hiện đại.", answer: "Đúng" }
+    ]
+  },
+  {
+    id: "1-9", lesson: 1, num: 9, type: "multi", selectCount: 2,
+    question: "Triết học Mác - Lênin là cơ sở lý luận khoa học của sự nghiệp đổi mới theo định hướng xã hội chủ nghĩa ở Việt Nam vì: (Chọn 2 đáp án đúng)",
+    options: [
+      "Góp phần tìm được lời giải đáp về con đường đi lên chủ nghĩa xã hội ở Việt Nam",
+      "Được các nhà lãnh đạo ưa chuộng",
+      "Dựa trên cơ sở lý luận khoa học, trong đó hạt nhân là phép biện chứng duy vật",
+      "Là học thuyết duy nhất về phát triển xã hội"
+    ],
+    answers: [0, 2]
+  },
+  {
+    id: "1-10", lesson: 1, num: 10, type: "single",
+    question: "Một trong những hạn chế trong việc vận dụng triết học Mác - Lênin trước đây là:",
+    options: [
+      "Luôn bổ sung, phát triển tư duy lý luận theo tình hình mới",
+      "Áp dụng một cách máy móc, giáo điều",
+      "Vận dụng triết học Mác - Lênin để đánh giá cục diện thế giới, các mối quan hệ quốc tế",
+      "Kết hợp lý luận với thực tiễn"
+    ],
+    answer: 1
+  },
+  {
+    id: "1-11", lesson: 1, num: 11, type: "single",
+    question: "Yếu tố nào là cơ sở để Đảng Cộng sản Việt Nam vận dụng xây dựng công cuộc đổi mới toàn diện xã hội theo định hướng xã hội chủ nghĩa?",
+    options: [
+      "Chỉ cần phương pháp luận của triết học Mác - Lênin",
+      "Cơ sở lý luận khoa học, trong đó hạt nhân là phép biện chứng duy vật của triết học Mác - Lênin",
+      "Kinh nghiệm cá nhân của lãnh đạo và các mô hình kinh tế phương Tây",
+      "Chỉ cần thế giới quan của triết học Mác - Lênin"
+    ],
+    answer: 1
+  },
+  {
+    id: "1-12", lesson: 1, num: 12, type: "match",
+    question: "Kéo thả (chọn) các nội dung liệt kê dưới đây vào cột tương ứng:",
+    pool: [
+      "Giúp con người phát triển tư duy khoa học",
+      "Hệ thống các tri thức, quan điểm, tình cảm, niềm tin, lý tưởng",
+      "Bản thân triết học chính là thế giới quan",
+      "Định hướng cho con người nhận thức",
+      "Thế giới quan thông thường",
+      "Thế giới quan tôn giáo",
+      "Thế giới quan kinh nghiệm"
+    ],
+    pairs: [
+      { prompt: "1) Chức năng thế giới quan là:", answer: "Định hướng cho con người nhận thức" },
+      { prompt: "2) Chức năng phương pháp luận là:", answer: "Giúp con người phát triển tư duy khoa học" }
+    ]
+  },
+  {
+    id: "1-13", lesson: 1, num: 13, type: "match",
+    question: "Chọn các nội dung liệt kê dưới đây khớp với các mệnh đề tương ứng:",
+    pool: [
+      "Công cụ đấu tranh chống lại toàn cầu hóa",
+      "Sự nghiệp đổi mới theo định hướng xã hội chủ nghĩa ở Việt Nam",
+      "Cho con người trong nhận thức và thực tiễn",
+      "Của công cuộc xây dựng chủ nghĩa xã hội trên thế giới"
+    ],
+    pairs: [
+      { prompt: "1) Triết học Mác - Lênin là cơ sở lý luận khoa học của (trong nước):", answer: "Sự nghiệp đổi mới theo định hướng xã hội chủ nghĩa ở Việt Nam" },
+      { prompt: "2) Triết học Mác - Lênin là cơ sở lý luận khoa học (quốc tế):", answer: "Của công cuộc xây dựng chủ nghĩa xã hội trên thế giới" },
+      { prompt: "3) Triết học Mác - Lênin là thế giới quan, phương pháp luận khoa học và cách mạng:", answer: "Cho con người trong nhận thức và thực tiễn" }
+    ]
+  },
+  {
+    id: "1-14", lesson: 1, num: 14, type: "multi", selectCount: 2,
+    question: "Công cuộc đổi mới toàn diện xã hội theo định hướng xã hội chủ nghĩa ở Việt Nam là: (Chọn 2 đáp án đúng)",
+    options: [
+      "Giúp cho con người khi bắt tay vào nghiên cứu và hoạt động cải biên sự vật",
+      "Thế giới quan triết học Mác - Lênin đã giúp Đảng Cộng sản Việt Nam nhìn nhận con đường đi lên chủ nghĩa xã hội",
+      "Triết học Mác - Lênin là cơ sở thế giới quan để phân tích xu hướng vận động, phát triển của xã hội hiện đại",
+      "Được mở đường bằng đổi mới tư duy lý luận"
+    ],
+    answers: [1, 3]
+  },
+  {
+    id: "1-15", lesson: 1, num: 15, type: "multi", selectCount: 2,
+    question: "Triết học ra đời trong điều kiện nào? (Chọn 2 đáp án đúng)",
+    options: [
+      "Xuất hiện tầng lớp lao động trí óc",
+      "Xã hội phân chia thành giai cấp và xuất hiện tầng lớp lao động trí óc",
+      "Tư duy của con người đạt trình độ tư duy khái quát cao",
+      "Xã hội phân chia thành giai cấp"
+    ],
+    answers: [1, 2],
+    note: "Hai nguồn gốc ra đời của triết học: Nguồn gốc nhận thức (tư duy đạt trình độ khái quát hóa, trừu tượng hóa cao) và Nguồn gốc xã hội (xã hội phân chia giai cấp và xuất hiện tầng lớp lao động trí óc)."
+  },
+  {
+    id: "1-16", lesson: 1, num: 16, type: "multi", selectCount: 2,
+    question: "Chức năng của triết học Mác – Lênin là gì? (Chọn 2 đáp án đúng)",
+    options: [
+      "Chức năng khoa học của các khoa học",
+      "Chức năng phương pháp luận",
+      "Chức năng làm cầu nối cho các khoa học",
+      "Chức năng thế giới quan"
+    ],
+    answers: [1, 3]
+  },
+  {
+    id: "1-17", lesson: 1, num: 17, type: "single",
+    question: "Triết học ra đời sớm nhất ở đâu?",
+    options: [
+      "Ấn Độ, Trung Quốc, Hy Lạp",
+      "Ai Cập, Ấn Độ, Trung Quốc",
+      "Ai Cập, Hy Lạp, Ấn Độ",
+      "Ấn Độ, Châu Phi, Nga"
+    ],
+    answer: 0
+  },
+  {
+    id: "1-18", lesson: 1, num: 18, type: "tf",
+    question: "Chỉ ra những phát biểu nào Đúng, phát biểu nào Sai:",
+    items: [
+      { text: "1) Triết học Mác có sự thống nhất giữa phương pháp biện chứng và thế giới quan duy vật.", answer: "Đúng" },
+      { text: "2) Triết học Mác là sự kết hợp phép biện chứng của Hêghen và chủ nghĩa duy vật của Phoi-ơ-bắc.", answer: "Sai" },
+      { text: "3) Triết học Mác khắc phục tính chất trực quan, siêu hình của chủ nghĩa duy vật cũ và khắc phục tính chất duy tâm, thần bí của phép biện chứng duy tâm.", answer: "Đúng" },
+      { text: "4) C.Mác và Ph.Ăngghen đã vận dụng và mở rộng quan điểm duy vật biện chứng vào nghiên cứu lịch sử xã hội.", answer: "Đúng" }
+    ]
+  },
+  {
+    id: "1-19", lesson: 1, num: 19, type: "multi", selectCount: 2,
+    question: "Những điều kiện lịch sử nào sau đây là cơ sở cho sự ra đời của triết học Mác? (Chọn 2 đáp án đúng)",
+    options: [
+      "Phong trào giải phóng dân tộc ở các nước thuộc địa",
+      "Sự xuất hiện của giai cấp vô sản trên vũ đài lịch sử",
+      "Sự phát triển của chủ nghĩa duy vật siêu hình",
+      "Sự củng cố và phát triển của phương thức sản xuất tư bản chủ nghĩa"
+    ],
+    answers: [1, 3]
+  },
+  {
+    id: "1-20", lesson: 1, num: 20, type: "multi", selectCount: 2,
+    question: "Thực chất và ý nghĩa cuộc cách mạng trong triết học do C.Mác và Ph.Ăngghen thực hiện là khắc phục: (Chọn 2 đáp án đúng)",
+    options: [
+      "Tính chất duy tâm, thần bí của chủ nghĩa duy vật cũ",
+      "Tính chất trực quan, siêu hình của phép biện chứng duy tâm",
+      "Mở rộng quan điểm duy vật siêu hình",
+      "Kế thừa tư duy nhân loại"
+    ],
+    answers: [0, 1],
+    note: "Theo đề cương câu hỏi: khắc phục hạn chế của chủ nghĩa duy vật cũ (trực quan, siêu hình) và phép biện chứng duy tâm (duy tâm, thần bí) đồng thời kế thừa tinh hoa tư duy nhân loại."
+  },
+  {
+    id: "1-21", lesson: 1, num: 21, type: "single",
+    question: "Những phát minh của khoa học tự nhiên nửa đầu thế kỷ XIX đã cung cấp cơ sở tri thức khoa học cho sự phát triển của cái gì?",
+    options: [
+      "Phát triển tính thần bí của phép biện chứng duy vật",
+      "Phát triển tư duy biện chứng thoát khỏi tính tự phát thời kỳ cổ đại và thoát khỏi cái vỏ thần bí của phép biện chứng duy tâm",
+      "Phát triển phương pháp tư duy siêu hình",
+      "Phát triển phép biện chứng tự phát"
+    ],
+    answer: 1
+  },
+  {
+    id: "1-22", lesson: 1, num: 22, type: "single",
+    question: "Triết học Mác - Lênin nói chung có giá trị định hướng quan trọng cho con người trong nhận thức và hoạt động thực tiễn của mình vì:",
+    options: [
+      "Tri thức thực tiễn (trong đó có sự hiểu biết tình hình thực tiễn và trình độ tay nghề) là yếu tố duy nhất quyết định thành công",
+      "Kết hợp chặt chẽ tri thức triết học và tri thức khoa học chuyên ngành",
+      "Giúp con người thấy trước được phương hướng vận động chung của đối tượng, tránh được những lầm lạc hay mò mẫm",
+      "Triết học Mác - Lênin luôn đúng trong nhận thức và hoạt động thực tiễn"
+    ],
+    answer: 2
+  },
+  {
+    id: "1-23", lesson: 1, num: 23, type: "multi", selectCount: 2,
+    question: "Việc vận dụng sai lệch triết học Mác - Lênin dẫn đến hậu quả nào? (Chọn 2 đáp án đúng)",
+    options: [
+      "Tăng cường mọi hình thức hợp tác quốc tế",
+      "Làm cho tư tưởng trở nên giáo điều, xơ cứng",
+      "Phát triển nhanh chóng nền kinh tế",
+      "Một trong những nguyên nhân của sự khủng hoảng của chủ nghĩa xã hội thế giới"
+    ],
+    answers: [1, 3]
+  },
+  {
+    id: "1-24", lesson: 1, num: 24, type: "single",
+    question: "Mối quan hệ giữa triết học Mác - Lênin và cách mạng khoa học công nghệ được thể hiện như thế nào?",
+    options: [
+      "Triết học Mác - Lênin là cơ sở lý luận - phương pháp luận cho các phát minh khoa học",
+      "Triết học Mác - Lênin là sản phẩm của cách mạng khoa học công nghệ",
+      "Triết học Mác - Lênin là cơ sở lý luận truyền bá tri thức khoa học",
+      "Cách mạng khoa học công nghệ làm triết học Mác - Lênin trở nên lạc hậu"
+    ],
+    answer: 0
+  },
+  {
+    id: "1-25", lesson: 1, num: 25, type: "multi", selectCount: 2,
+    question: "Điều kiện kinh tế - xã hội cho sự ra đời của triết học Mác – Lênin? (Chọn 2 đáp án đúng)",
+    options: [
+      "Giai cấp tư sản ra đời và trở thành lực lượng chính trị độc lập",
+      "Thực tiễn cách mạng của giai cấp tư sản",
+      "Sự củng cố và phát triển của phương thức sản xuất tư bản chủ nghĩa",
+      "Thực tiễn cách mạng của giai cấp vô sản là cơ sở chủ yếu nhất cho sự ra đời triết học Mác"
+    ],
+    answers: [2, 3]
+  },
+  {
+    id: "1-26", lesson: 1, num: 26, type: "single",
+    question: "Triết học Mác - Lênin có vai trò quan trọng trong việc phân tích các vấn đề xã hội hiện đại vì:",
+    options: [
+      "Triết học Mác - Lênin làm nền tảng tư tưởng cho sự nghiệp đổi mới theo định hướng xã hội chủ nghĩa",
+      "Vì cải biến về chất các lực lượng sản xuất trên cơ sở tri thức khoa học",
+      "Vì triết học Mác - Lênin phản ánh đúng bản chất của các hiện tượng xã hội và quy luật vận động của chúng",
+      "Kết hợp chặt chẽ tri thức triết học và tri thức khoa học chuyên ngành"
+    ],
+    answer: 2
+  },
+  {
+    id: "1-27", lesson: 1, num: 27, type: "multi", selectCount: 2,
+    question: "Khẳng định nào sau đây là sai? (Chọn 2 đáp án trả lời sai)",
+    options: [
+      "Theo quan điểm của triết học Mác: sự phát triển của triết học quan hệ chặt chẽ với sự phát triển của khoa học tự nhiên",
+      "Triết học Mác có sự thống nhất giữa phương pháp biện chứng và thế giới quan duy vật",
+      "Theo quan điểm của triết học Mác: triết học thay thế được các khoa học cụ thể",
+      "Triết học Mác cho triết học là khoa học của mọi khoa học"
+    ],
+    answers: [2, 3],
+    note: "Triết học Mác - Lênin không thay thế các khoa học cụ thể và chấm dứt quan niệm coi triết học là 'khoa học của mọi khoa học'."
+  },
+  {
+    id: "1-28", lesson: 1, num: 28, type: "single",
+    question: "Biểu hiện nào sau đây phản ánh đúng bản chất của cuộc cách mạng khoa học và công nghệ hiện đại?",
+    options: [
+      "Cải biến về chất các lực lượng sản xuất trên cơ sở tri thức khoa học",
+      "Cơ sở lý luận cho các phát minh khoa học",
+      "Tăng trưởng dân số nhanh chóng",
+      "Phát triển mạnh mẽ của ngành nông nghiệp, công nghiệp"
+    ],
+    answer: 0
+  },
+  {
+    id: "1-29", lesson: 1, num: 29, type: "single",
+    question: "Vai trò của triết học Mác - Lênin trong bối cảnh toàn cầu hóa là gì?",
+    options: [
+      "Là công cụ đấu tranh chống lại toàn cầu hóa",
+      "Là cơ sở phân tích xu hướng vận động, phát triển của toàn cầu hóa và xã hội hiện đại",
+      "Là công cụ bảo vệ nền văn hóa ngoại lai",
+      "Là hình thức thúc đẩy toàn cầu hóa"
+    ],
+    answer: 1
+  },
+  {
+    id: "1-30", lesson: 1, num: 30, type: "single",
+    question: "Vai trò của triết học Mác - Lênin trong cuộc cách mạng khoa học và công nghệ hiện đại?",
+    options: [
+      "Là công cụ đấu tranh giai cấp",
+      "Là cơ sở lý luận - phương pháp luận cho các phát minh khoa học",
+      "Đề cao các khoa học, hạ thấp triết học",
+      "Đề cao triết học, hạ thấp khoa học"
+    ],
+    answer: 1
+  },
+
+  // ==================== BÀI 2 (30 CÂU) ====================
+  {
+    id: "2-1", lesson: 2, num: 1, type: "multi", selectCount: 2,
+    question: "Theo V.I. Lênin, ngoài thuộc tính tồn tại khách quan thì vật chất dưới những dạng tồn tại cụ thể của nó là cái có thể: (Chọn 2 đáp án đúng)",
+    options: [
+      "Tồn tại trong cảm giác của con người",
+      "Tồn tại trong ý thức của con người",
+      "Tồn tại không lệ thuộc vào cảm giác",
+      "Gây nên cảm giác ở con người"
+    ],
+    answers: [2, 3]
+  },
+  {
+    id: "2-2", lesson: 2, num: 2, type: "single",
+    question: "Theo chủ nghĩa duy vật biện chứng, thuộc tính cơ bản, phổ biến nhất của mọi dạng vật chất là:",
+    options: [
+      "Vừa tồn tại khách quan, vừa tồn tại chủ quan",
+      "Tồn tại chủ quan",
+      "Tồn tại",
+      "Tồn tại khách quan"
+    ],
+    answer: 3
+  },
+  {
+    id: "2-3", lesson: 2, num: 3, type: "multi", selectCount: 2,
+    question: "Giá trị định nghĩa vật chất của V.I. Lênin trong bối cảnh khoa học hiện đại: (Chọn 2 đáp án đúng)",
+    options: [
+      "Đã trở nên không còn phù hợp với các phát hiện khoa học mới",
+      "Vẫn giữ nguyên giá trị khoa học và triết học",
+      "Chỉ có giá trị trong phạm vi triết học mà không có ý nghĩa đối với khoa học thực nghiệm",
+      "Được củng cố thêm bởi những thành tựu của khoa học tự nhiên và xã hội hiện đại"
+    ],
+    answers: [1, 3]
+  },
+  {
+    id: "2-4", lesson: 2, num: 4, type: "single",
+    question: "Theo chủ nghĩa duy vật biện chứng, hình thức vận động xã hội cao nhất là?",
+    options: [
+      "Là vận động của các hệ tư tưởng trong lịch sử",
+      "Là vận động của các hình thái kinh tế - xã hội",
+      "Là vận động của lực lượng sản xuất",
+      "Là vận động của các hiện tượng kinh tế"
+    ],
+    answer: 1
+  },
+  {
+    id: "2-5", lesson: 2, num: 5, type: "single",
+    question: "Định nghĩa về vật chất của Lênin được nêu trong tác phẩm nào?",
+    options: [
+      "Chủ nghĩa duy vật và chủ nghĩa kinh nghiệm phê phán",
+      "Nhà nước và cách mạng",
+      "Biện chứng của tự nhiên",
+      "Bút ký triết học"
+    ],
+    answer: 0
+  },
+  {
+    id: "2-6", lesson: 2, num: 6, type: "single",
+    question: "Theo V.I. Lênin những phát minh của khoa học tự nhiên cuối thế kỷ XIX đầu thế kỷ XX đã làm tiêu tan cái gì?",
+    options: [
+      "Tiêu tan vật chất nói chung",
+      "Tiêu tan dạng tồn tại cụ thể của vật chất",
+      "Ý thức tiêu tan",
+      "Tiêu tan giới hạn hiểu biết trước đây về vật chất"
+    ],
+    answer: 3
+  },
+  {
+    id: "2-7", lesson: 2, num: 7, type: "single",
+    question: "Đặc điểm chung của quan niệm duy vật về vật chất ở thời kỳ cổ đại là gì?",
+    options: [
+      "Đồng nhất vật chất nói chung với một dạng cụ thể hữu hình, cảm tính của vật chất",
+      "Đồng nhất vật chất với ý thức",
+      "Đồng nhất vật chất nói chung với nguyên tử",
+      "Đồng nhất vật chất với khối lượng"
+    ],
+    answer: 0
+  },
+  {
+    id: "2-8", lesson: 2, num: 8, type: "single",
+    question: "Định nghĩa vật chất của V.I. Lênin đã góp phần như thế nào trong việc thống nhất hai bộ phận của triết học Mác - Lênin?",
+    options: [
+      "Làm rõ mối liên hệ giữa phép biện chứng và chủ nghĩa duy vật lịch sử",
+      "Góp phần hợp nhất chủ nghĩa duy vật với chủ nghĩa duy tâm",
+      "Phân tách rõ ràng giữa tự nhiên và xã hội trong nghiên cứu triết học",
+      "Thống nhất chủ nghĩa duy vật biện chứng với chủ nghĩa duy vật lịch sử thành một hệ thống lý luận"
+    ],
+    answer: 3
+  },
+  {
+    id: "2-9", lesson: 2, num: 9, type: "single",
+    question: "Điều khẳng định nào sau đây là sai?",
+    options: [
+      "Chủ nghĩa duy vật đều cho ý thức là sự phản ánh hiện thực khách quan vào óc con người",
+      "Chủ nghĩa duy vật biện chứng cho rằng động vật bậc cao chưa có ý thức",
+      "Chủ nghĩa duy vật biện chứng cho rằng chỉ có con người mới có ý thức",
+      "Chủ nghĩa duy vật biện chứng cho rằng động vật bậc cao cũng có ý thức"
+    ],
+    answer: 3,
+    note: "Động vật bậc cao chỉ có tâm lý động vật, chưa có ý thức."
+  },
+  {
+    id: "2-10", lesson: 2, num: 10, type: "match",
+    question: "Chọn các nội dung đã liệt kê dưới đây khớp với khái niệm tương ứng:",
+    pool: [
+      "Xã hội loài người",
+      "Tín hiệu truyền thông tin",
+      "Tín hiệu vật chất mang nội dung ý thức",
+      "Thế giới khách quan",
+      "Thực tại khách quan",
+      "Giới tự nhiên",
+      "Tín hiệu ý thức"
+    ],
+    pairs: [
+      { prompt: "Trong nguồn gốc xã hội của ý thức, ngôn ngữ là hệ thống tín hiệu gì?", answer: "Tín hiệu vật chất mang nội dung ý thức" },
+      { prompt: "Vật chất là một phạm trù triết học dùng để chỉ:", answer: "Thực tại khách quan" }
+    ]
+  },
+  {
+    id: "2-11", lesson: 2, num: 11, type: "single",
+    question: "Chọn câu trả lời đúng theo quan điểm duy vật biện chứng:",
+    options: [
+      "Ý thức có nguồn gốc từ mọi dạng vật chất giống như gan tiết ra mật",
+      "Ý thức, tinh thần vốn của con người đã bị trừu tượng hóa, tách khỏi con người hiện thực thành một lực lượng thần bí",
+      "Ý thức con người hình thành từ lao động sản xuất vật chất",
+      "Ý thức của con người là hiện tượng bẩm sinh"
+    ],
+    answer: 2
+  },
+  {
+    id: "2-12", lesson: 2, num: 12, type: "single",
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, nguồn gốc của ý thức là:",
+    options: [
+      "Nguồn gốc xã hội và nguồn gốc kinh tế",
+      "Nguồn gốc tự nhiên và nguồn gốc xã hội",
+      "Nguồn gốc kinh tế và nguồn gốc văn hóa",
+      "Nguồn gốc tự nhiên và nguồn gốc nhận thức"
+    ],
+    answer: 1
+  },
+  {
+    id: "2-13", lesson: 2, num: 13, type: "single",
+    question: "Trường phái triết học nào coi ý thức là hình ảnh chủ quan về thế giới khách quan?",
+    options: [
+      "Chủ nghĩa duy tâm khách quan",
+      "Chủ nghĩa duy vật biện chứng",
+      "Chủ nghĩa duy vật siêu hình",
+      "Chủ nghĩa duy tâm chủ quan"
+    ],
+    answer: 1
+  },
+  {
+    id: "2-14", lesson: 2, num: 14, type: "multi", selectCount: 2,
+    question: "Điều khẳng định nào sau đây là sai? (Chọn 2 đáp án sai)",
+    options: [
+      "Chủ nghĩa duy vật biện chứng cho rằng động vật bậc cao chưa có ý thức",
+      "Chủ nghĩa duy vật đều cho ý thức có nguồn gốc xã hội và nguồn gốc kinh tế",
+      "Chủ nghĩa duy vật biện chứng cho rằng động vật bậc cao cũng có ý thức",
+      "Chủ nghĩa duy vật biện chứng cho rằng chỉ có con người mới có ý thức"
+    ],
+    answers: [1, 2]
+  },
+  {
+    id: "2-15", lesson: 2, num: 15, type: "multi", selectCount: 2,
+    question: "Yếu tố nào sau đây là đặc trưng riêng của ý thức con người mà trí tuệ nhân tạo không có? (Chọn 2 đáp án đúng)",
+    options: [
+      "Phản ánh năng động, sáng tạo hiện thực khách quan thông qua hoạt động nhận thức và thực tiễn",
+      "Khả năng lưu trữ thông tin lâu dài",
+      "Là sự phản ánh hiện thực khách quan vào bộ óc con người nhưng có sự sáng tạo, cải biến của chủ thể nhận thức",
+      "Khả năng xử lý số liệu nhanh chóng"
+    ],
+    answers: [0, 2]
+  },
+  {
+    id: "2-16", lesson: 2, num: 16, type: "multi", selectCount: 2,
+    question: "Khẳng định nào sau đây là SAI về tình hình triết học và khoa học đầu thế kỷ XX? (Chọn 2 đáp án sai)",
+    options: [
+      "Chủ nghĩa duy vật siêu hình đã đủ khả năng giải thích các phát hiện mới của khoa học tự nhiên",
+      "Những phát hiện mới về nguyên tử đã chứng minh tính đúng đắn của chủ nghĩa duy tâm",
+      "Cuộc khủng hoảng trong vật lý học là minh chứng cho sự sụp đổ của chủ nghĩa duy vật nói chung",
+      "Nhiều nhà khoa học đã trượt từ chủ nghĩa duy vật máy móc sang chủ nghĩa tương đối rồi rơi vào chủ nghĩa duy tâm"
+    ],
+    answers: [0, 1],
+    note: "Lưu ý theo ngân hàng đề: Chủ nghĩa duy vật siêu hình KHÔNG đủ khả năng giải thích, và phát hiện mới về nguyên tử KHÔNG chứng minh cho chủ nghĩa duy tâm."
+  },
+  {
+    id: "2-17", lesson: 2, num: 17, type: "multi", selectCount: 2,
+    question: "Định nghĩa vật chất của V.I. Lênin trong bối cảnh khoa học hiện đại: (Chọn 2 đáp án đúng)",
+    options: [
+      "Vẫn giữ nguyên giá trị khoa học và triết học",
+      "Được củng cố thêm bởi những thành tựu của khoa học tự nhiên và xã hội hiện đại",
+      "Chỉ có giá trị trong phạm vi triết học mà không có ý nghĩa đối với khoa học thực nghiệm",
+      "Đã trở nên không còn phù hợp với các phát hiện khoa học mới"
+    ],
+    answers: [0, 1]
+  },
+  {
+    id: "2-18", lesson: 2, num: 18, type: "match",
+    question: "Ghép các đáp án khớp với các phát biểu về các nhà triết học cổ đại dưới đây:",
+    pool: [
+      "Talet - chủ nghĩa duy vật tự phát",
+      "Hê-ra-clít - chủ nghĩa duy vật tự phát",
+      "Ana-ximen - chủ nghĩa duy vật tự phát",
+      "Đê-mô-crít - chủ nghĩa duy vật tự phát"
+    ],
+    pairs: [
+      { prompt: "Nhà triết học nào coi không khí là thực thể đầu tiên của thế giới và lập trường triết học?", answer: "Ana-ximen - chủ nghĩa duy vật tự phát" },
+      { prompt: "Nhà triết học nào coi nước là thực thể đầu tiên của thế giới và lập trường triết học?", answer: "Talet - chủ nghĩa duy vật tự phát" },
+      { prompt: "Nhà triết học nào coi lửa là thực thể đầu tiên của thế giới và lập trường triết học?", answer: "Hê-ra-clít - chủ nghĩa duy vật tự phát" },
+      { prompt: "Nhà triết học nào coi nguyên tử là thực thể đầu tiên của thế giới và lập trường triết học?", answer: "Đê-mô-crít - chủ nghĩa duy vật tự phát" }
+    ]
+  },
+  {
+    id: "2-19", lesson: 2, num: 19, type: "multi", selectCount: 2,
+    question: "Theo chủ nghĩa duy vật biện chứng: Các yếu tố cơ bản, trực tiếp tạo thành nguồn gốc xã hội của ý thức là: (Chọn 2 đáp án đúng)",
+    options: [
+      "Lao động",
+      "Tri thức và ý chí",
+      "Kinh tế và văn hóa",
+      "Ngôn ngữ"
+    ],
+    answers: [0, 3]
+  },
+  {
+    id: "2-20", lesson: 2, num: 20, type: "tf",
+    question: "Chỉ ra các phát biểu nào đúng, phát biểu nào sai:",
+    items: [
+      { text: "1) Bản chất của ý thức theo quan điểm của chủ nghĩa duy vật biện chứng là sự phản ánh sáng tạo hiện thực khách quan vào bộ óc con người.", answer: "Đúng" },
+      { text: "2) Bản chất của ý thức theo quan điểm của chủ nghĩa duy vật biện chứng là sự phản ánh hiện thực khách quan vào bộ óc con người.", answer: "Đúng" },
+      { text: "3) Bản chất của ý thức là hình ảnh phản chiếu về thế giới khách quan.", answer: "Sai" },
+      { text: "4) Bản chất của ý thức là năng lực của mọi dạng vật chất.", answer: "Sai" }
+    ]
+  },
+  {
+    id: "2-21", lesson: 2, num: 21, type: "multi", selectCount: 2,
+    question: "Khẳng định nào sau đây là SAI về tình hình triết học và khoa học đầu thế kỷ XX? (Chọn 2 đáp án sai)",
+    options: [
+      "Nhiều nhà khoa học đã trượt từ chủ nghĩa duy vật máy móc sang chủ nghĩa tương đối rồi rơi vào chủ nghĩa duy tâm",
+      "Chủ nghĩa duy vật siêu hình đã đủ khả năng giải thích các phát hiện mới của khoa học tự nhiên",
+      "Những phát hiện mới về nguyên tử đã chứng minh tính đúng đắn của chủ nghĩa duy tâm",
+      "Cuộc khủng hoảng trong vật lý học là minh chứng cho sự sụp đổ của chủ nghĩa duy vật nói chung"
+    ],
+    answers: [1, 2]
+  },
+  {
+    id: "2-22", lesson: 2, num: 22, type: "single",
+    question: "Luận điểm cho: \"tồn tại tức là được cảm giác\" là của ai và thuộc lập trường triết học nào?",
+    options: [
+      "Của Hêghen, thuộc lập trường của chủ nghĩa duy tâm khách quan",
+      "Của A-ri-xtốt, thuộc lập trường chủ nghĩa duy vật",
+      "Của Pla-tôn, thuộc lập trường chủ nghĩa duy tâm khách quan",
+      "Của Béc-cơ-li, thuộc lập trường chủ nghĩa duy tâm chủ quan"
+    ],
+    answer: 3
+  },
+  {
+    id: "2-23", lesson: 2, num: 23, type: "multi", selectCount: 2,
+    question: "Bộ phim hoạt hình \"Dế mèn: Cuộc phiêu lưu tới xóm lầy lội\" là sự phản ánh: (Chọn 2 đáp án đúng)",
+    options: [
+      "Là quá trình phản ánh năng động, sáng tạo hiện thực khách quan thông qua hoạt động nhận thức và thực tiễn.",
+      "Là kết quả của việc tái hiện một cách trung thực hiện thực khách quan vào bộ óc con người.",
+      "Là sự phản ánh hiện thực khách quan vào bộ óc con người nhưng có sự sáng tạo, cải biến của chủ thể nhận thức.",
+      "Là hình ảnh phản chiếu trực tiếp thế giới khách quan lên ý thức con người như một tấm gương."
+    ],
+    answers: [0, 2]
+  },
+  {
+    id: "2-24", lesson: 2, num: 24, type: "match",
+    question: "Chọn các nội dung đã liệt kê dưới đây khớp với nguồn gốc của ý thức:",
+    pool: [
+      "Thế giới khách quan và bộ óc người",
+      "Lao động và ngôn ngữ",
+      "Hệ thần kinh",
+      "Giác quan",
+      "Công cụ lao động"
+    ],
+    pairs: [
+      { prompt: "Theo quan điểm duy vật biện chứng, nguồn gốc tự nhiên của ý thức:", answer: "Thế giới khách quan và bộ óc người" },
+      { prompt: "Theo quan điểm duy vật biện chứng, nguồn gốc xã hội của ý thức:", answer: "Lao động và ngôn ngữ" }
+    ]
+  },
+  {
+    id: "2-25", lesson: 2, num: 25, type: "match",
+    question: "Chọn nội dung phù hợp với tính sáng tạo của ý thức:",
+    pool: [
+      "Tri thức mới, sự vật mới dựa trên hiện thực khách quan đã có",
+      "Là hình ảnh phản chiếu về thế giới khách quan",
+      "Là năng lực của mọi dạng vật chất",
+      "Khả năng tiếp nhận và xử lý thông tin",
+      "Biến các đối tượng vật chất được phản ánh thành hình ảnh tinh thần trong đầu óc con người"
+    ],
+    pairs: [
+      { prompt: "1) Tính sáng tạo của ý thức thể hiện ở quá trình chuyển hóa:", answer: "Biến các đối tượng vật chất được phản ánh thành hình ảnh tinh thần trong đầu óc con người" },
+      { prompt: "2) Tính sáng tạo của ý thức thể hiện ở năng lực xử lý:", answer: "Khả năng tiếp nhận và xử lý thông tin" },
+      { prompt: "3) Theo quan điểm của chủ nghĩa duy vật biện chứng, ý thức có thể tạo ra:", answer: "Tri thức mới, sự vật mới dựa trên hiện thực khách quan đã có" }
+    ]
+  },
+  {
+    id: "2-26", lesson: 2, num: 26, type: "single",
+    question: "Đâu là quan điểm của chủ nghĩa duy vật biện chứng về bản chất của ý thức?",
+    options: [
+      "Ý thức là sự phản ánh hiện thực khách quan vào bộ óc con người",
+      "Ý thức là hình ảnh phản chiếu về thế giới khách quan",
+      "Ý thức là năng lực của mọi dạng vật chất",
+      "Ý thức là sự phản ánh sáng tạo hiện thực khách quan vào bộ óc con người"
+    ],
+    answer: 3
+  },
+  {
+    id: "2-27", lesson: 2, num: 27, type: "multi", selectCount: 2,
+    question: "Hiện tượng phóng xạ mà khoa học tự nhiên phát hiện ra trong cuộc cách mạng khoa học tự nhiên cuối thế kỷ XIX, đầu thế kỷ XX chứng minh điều gì? (Chọn 2 đáp án đúng)",
+    options: [
+      "Nguyên tử là điện tử",
+      "Dấu hiệu của một cuộc cách mạng trong khoa học tự nhiên",
+      "Cái bị tiêu tan không phải “vật chất tiêu tan”",
+      "Nguyên tử là bất biến"
+    ],
+    answers: [1, 2]
+  },
+  {
+    id: "2-28", lesson: 2, num: 28, type: "single",
+    question: "Trong lĩnh vực xã hội, vật chất được hiểu theo nghĩa nào theo định nghĩa của V.I. Lênin?",
+    options: [
+      "Là ý thức và hoạt động có mục đích của con người",
+      "Là những chính sách do nhà nước ban hành",
+      "Là các điều kiện sinh hoạt vật chất và các quan hệ vật chất xã hội",
+      "Là các yếu tố tinh thần như tư tưởng, tôn giáo và văn hóa"
+    ],
+    answer: 2
+  },
+  {
+    id: "2-29", lesson: 2, num: 29, type: "single",
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, quá trình hình thành ý thức là quá trình nào?",
+    options: [
+      "Hoạt động chủ động cải tạo thế giới và phản ánh sáng tạo thế giới",
+      "Ý thức là sự phản ánh hiện thực khách quan vào bộ óc con người",
+      "Tiếp thu sự tác động của thế giới bên ngoài",
+      "Sáng tạo thuần túy trong tư duy con người"
+    ],
+    answer: 0
+  },
+  {
+    id: "2-30", lesson: 2, num: 30, type: "multi", selectCount: 2,
+    question: "Luận điểm nào sau đây là của chủ nghĩa duy vật biện chứng về nguồn gốc của ý thức? (Chọn 2 đáp án đúng)",
+    options: [
+      "Nguồn gốc tự nhiên là điều kiện cần, còn nguồn gốc xã hội là điều kiện đủ để hình thành ý thức",
+      "Không cần sự tác động của thế giới vật chất vào não người vẫn hình thành được ý thức",
+      "Có não người, có sự tác động của thế giới bên ngoài vẫn chưa đủ điều kiện để hình thành và phát triển ý thức",
+      "Có não người, có sự tác động của thế giới vào não người là có sự hình thành và phát triển ý thức"
+    ],
+    answers: [0, 2]
+  },
+
+  // ==================== BÀI 3 (30 CÂU) ====================
+  {
+    id: "3-1", lesson: 3, num: 1, type: "multi", selectCount: 2,
+    question: "Quan điểm của chủ nghĩa duy vật siêu hình về mối quan hệ giữa vật chất và ý thức? (Chọn 2 đáp án trả lời)",
+    options: [
+      "Vật chất và ý thức tồn tại song song",
+      "Ý thức quyết định vật chất",
+      "Vật chất sinh ra ý thức, phủ nhận tính độc lập tương đối của ý thức",
+      "Tuyệt đối hóa yếu tố vật chất"
+    ],
+    answers: [2, 3]
+  },
+  {
+    id: "3-2", lesson: 3, num: 2, type: "match",
+    question: "Chọn các nội dung liệt kê dưới đây khớp với các mệnh đề tương ứng:",
+    pool: [
+      "Vật chất quyết định ý thức, còn ý thức tác động tích cực trở lại vật chất",
+      "Ý thức là sự phản ánh thế giới vật chất vào trong đầu óc con người",
+      "Ý thức quyết định vật chất, vật chất phụ thuộc vào ý thức",
+      "Vật chất và ý thức tồn tại độc lập",
+      "Sự tác động của ý thức đối với vật chất không cần thông qua hoạt động thực tiễn của con người"
+    ],
+    pairs: [
+      { prompt: "1) Theo quan điểm của chủ nghĩa duy vật biện chứng, ý thức có tính độc lập tương đối và tác động trở lại vật chất là:", answer: "Ý thức là sự phản ánh thế giới vật chất vào trong đầu óc con người" },
+      { prompt: "2) Theo quan điểm của chủ nghĩa duy vật biện chứng, mối quan hệ giữa vật chất và ý thức là:", answer: "Vật chất quyết định ý thức, còn ý thức tác động tích cực trở lại vật chất" }
+    ]
+  },
+  {
+    id: "3-3", lesson: 3, num: 3, type: "multi", selectCount: 2,
+    question: "Theo triết học Mác - Lênin, nguyên tắc phương pháp luận rút ra từ mối quan hệ giữa vật chất và ý thức là: (Chọn 2 đáp án đúng)",
+    options: [
+      "Phát huy tính năng động chủ quan",
+      "Tôn trọng tính khách quan",
+      "Tách biệt giữa tính khách quan và tính chủ quan",
+      "Tôn trọng tính khách quan là chính"
+    ],
+    answers: [0, 1]
+  },
+  {
+    id: "3-4", lesson: 3, num: 4, type: "single",
+    question: "Theo triết học Mác - Lênin, trong nhận thức và hoạt động thực tiễn, mọi chủ trương, đường lối, kế hoạch, mục tiêu đều phải xuất phát từ:",
+    options: [
+      "Thực tế khách quan",
+      "Kinh nghiệm lịch sử",
+      "Ý muốn chủ quan",
+      "Lý thuyết trừu tượng"
+    ],
+    answer: 0
+  },
+  {
+    id: "3-5", lesson: 3, num: 5, type: "multi", selectCount: 2,
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, tính độc lập tương đối của ý thức thể hiện rõ nhất ở điểm nào? (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Có quy luật vận động riêng, không lệ thuộc một cách máy móc vào vật chất",
+      "Luôn đi sát với hiện thực",
+      "Có tính độc lập tương đối, tác động trở lại thế giới vật chất",
+      "Được sinh ra trực tiếp từ vật chất"
+    ],
+    answers: [0, 2]
+  },
+  {
+    id: "3-6", lesson: 3, num: 6, type: "single",
+    question: "Để tránh rơi vào chủ nghĩa duy tâm, cần làm gì?",
+    options: [
+      "Tập trung vào suy nghĩ cá nhân",
+      "Tin tưởng tuyệt đối vào ý thức",
+      "Dựa vào điều kiện vật chất thực tế, tôn trọng quy luật khách quan",
+      "Coi trọng lý thuyết hơn thực hành"
+    ],
+    answer: 2
+  },
+  {
+    id: "3-7", lesson: 3, num: 7, type: "single",
+    question: "Nếu chỉ tôn trọng tính khách quan mà không phát huy tính năng động chủ quan sẽ dẫn đến:",
+    options: [
+      "Tư duy máy móc, thụ động, trì trệ",
+      "Sáng tạo đột phá",
+      "Đổi mới mạnh mẽ",
+      "Tiến bộ xã hội nhanh chóng"
+    ],
+    answer: 0
+  },
+  {
+    id: "3-8", lesson: 3, num: 8, type: "multi", selectCount: 2,
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, vai trò của bộ óc người trong mối quan hệ giữa vật chất và ý thức là: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Ý thức tồn tại phụ thuộc vào hoạt động thần kinh của bộ não trong quá trình phản ánh hiện thực khách quan",
+      "Là một dạng vật chất có tổ chức cao nhất, là cơ quan phản ánh để hình thành ý thức",
+      "Là ý thức tinh thần sinh ra thế giới vật chất",
+      "Không liên quan đến ý thức, ý thức của con người đã bị trừu tượng hóa"
+    ],
+    answers: [0, 1]
+  },
+  {
+    id: "3-9", lesson: 3, num: 9, type: "single",
+    question: "Để vận dụng giải quyết đúng đắn mối quan hệ giữa vật chất và ý thức, chúng ta phải biết kết hợp hài hòa:",
+    options: [
+      "Giữa chủ quan và khách quan",
+      "Giữa vật chất và ý thức",
+      "Giữa lợi ích cá nhân, lợi ích tập thể, lợi ích xã hội",
+      "Giữa lý luận và thực tiễn"
+    ],
+    answer: 0
+  },
+  {
+    id: "3-10", lesson: 3, num: 10, type: "single",
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, tính độc lập tương đối của ý thức có nghĩa là:",
+    options: [
+      "Ý thức luôn phản ánh chính xác vật chất",
+      "Ý thức có đời sống riêng, có quy luật vận động riêng, không lệ thuộc máy móc vào vật chất",
+      "Ý thức hoàn toàn độc lập với vật chất",
+      "Ý thức không thể tác động trở lại vật chất"
+    ],
+    answer: 1
+  },
+  {
+    id: "3-11", lesson: 3, num: 11, type: "single",
+    question: "Theo quan điểm duy vật biện chứng, ý thức thường thay đổi chậm hơn so với sự biến đổi của thế giới vật chất vì:",
+    options: [
+      "Vì ý thức không có tính ổn định",
+      "Vì ý thức có tính độc lập tương đối, có đời sống riêng",
+      "Vì con người không muốn thay đổi ý thức",
+      "Vì vật chất không quyết định ý thức"
+    ],
+    answer: 1
+  },
+  {
+    id: "3-12", lesson: 3, num: 12, type: "single",
+    question: "Theo quan điểm duy vật biện chứng, ý thức tác động trở lại vật chất có nghĩa là:",
+    options: [
+      "Ý thức quyết định vật chất",
+      "Ý thức tạo ra vật chất",
+      "Ý thức có thể làm biến đổi những điều kiện, hoàn cảnh vật chất thông qua hoạt động thực tiễn",
+      "Ý thức và vật chất không liên quan đến nhau"
+    ],
+    answer: 2
+  },
+  {
+    id: "3-13", lesson: 3, num: 13, type: "multi", selectCount: 2,
+    question: "Nguyên tắc phương pháp luận \"tôn trọng tính khách quan kết hợp phát huy tính năng động chủ quan\" có ý nghĩa gì? (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Chỉ cần xuất phát từ hiện thực khách quan",
+      "Tôn trọng tính khách quan",
+      "Chỉ cần phát huy tính năng động chủ quan",
+      "Phát huy tính năng động chủ quan"
+    ],
+    answers: [1, 3]
+  },
+  {
+    id: "3-14", lesson: 3, num: 14, type: "multi", selectCount: 2,
+    question: "Ý thức quyết định thành công hay thất bại của hoạt động con người như thế nào? (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Ý thức đúng sẽ dẫn đến thành công, ý thức sai sẽ dẫn đến thất bại",
+      "Ý thức không ảnh hưởng đến kết quả hoạt động",
+      "Ý thức luôn dẫn đến thành công",
+      "Khi phản ánh đúng hiện thực, ý thức có thể dự báo, tiên đoán một cách chính xác cho hiện thực"
+    ],
+    answers: [0, 3]
+  },
+  {
+    id: "3-15", lesson: 3, num: 15, type: "multi", selectCount: 2,
+    question: "Vận dụng mối quan hệ giữa vật chất và ý thức theo quan điểm của triết học Mác - Lênin, muốn đạt hiệu quả trong hoạt động thực tiễn, cần: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Phát huy tính năng động, sáng tạo của con người thông qua hoạt động thực tiễn",
+      "Dựa vào niềm tin tôn giáo",
+      "Hành động theo ý chí chủ quan",
+      "Xuất phát từ thực tế khách quan"
+    ],
+    answers: [0, 3]
+  },
+  {
+    id: "3-16", lesson: 3, num: 16, type: "match",
+    question: "Chọn các nội dung dưới đây vào ô tương ứng với câu ca dao, tục ngữ:",
+    pool: [
+      "Vai trò của vật chất với ý thức",
+      "Mối liên hệ",
+      "Nguyên lý về mối liên hệ phổ biến",
+      "Nguyên lý về sự phát triển",
+      "Ý thức có tính độc lập tương đối, tác động trở lại vật chất"
+    ],
+    pairs: [
+      { prompt: "Dân gian có câu: \"Có thực mới vực được đạo\", theo quan điểm duy vật biện chứng, đó là nội dung:", answer: "Vai trò của vật chất với ý thức" },
+      { prompt: "Dân gian có câu \"Ngọc kia chuốt mãi cũng tròn / Sắt kia mài mãi cũng còn nên kim\", theo quan điểm duy vật biện chứng, đó là nội dung:", answer: "Ý thức có tính độc lập tương đối, tác động trở lại vật chất" }
+    ]
+  },
+  {
+    id: "3-17", lesson: 3, num: 17, type: "match",
+    question: "Ghép các trường phái triết học khớp với các nội dung từ 1-4 dưới đây:",
+    pool: [
+      "Chủ nghĩa duy tâm chủ quan",
+      "Chủ nghĩa duy vật biện chứng",
+      "Chủ nghĩa duy tâm khách quan",
+      "Chủ nghĩa duy vật siêu hình"
+    ],
+    pairs: [
+      { prompt: "Quan điểm nào cho rằng ý thức có tính độc lập tương đối và tác động trở lại vật chất?", answer: "Chủ nghĩa duy vật biện chứng" },
+      { prompt: "Quan điểm nào coi ý thức, tinh thần vốn của con người đã bị trừu tượng hóa, tách khỏi con người hiện thực thành một lực lượng thần bí?", answer: "Chủ nghĩa duy tâm khách quan" },
+      { prompt: "Quan điểm nào tuyệt đối hóa yếu tố vật chất, chỉ nhấn mạnh một chiều vai trò của vật chất sinh ra ý thức?", answer: "Chủ nghĩa duy vật siêu hình" },
+      { prompt: "Quan điểm nào phủ nhận tính khách quan, cường điệu vai trò của nhân tố chủ quan, duy ý chí?", answer: "Chủ nghĩa duy tâm chủ quan" }
+    ]
+  },
+  {
+    id: "3-18", lesson: 3, num: 18, type: "single",
+    question: "Theo triết học Mác - Lênin, ý thức là sự phản ánh thế giới vật chất vào trong đầu óc con người là:",
+    options: [
+      "Bắt chước hoàn toàn hiện thực",
+      "Phản ánh có chọn lọc, phân tích, tổng hợp và dự báo",
+      "Phản ánh máy móc như \"soi gương\"",
+      "Chỉ ghi nhận những gì đang tồn tại"
+    ],
+    answer: 1
+  },
+  {
+    id: "3-19", lesson: 3, num: 19, type: "single",
+    question: "Nguyên tắc phương pháp luận nào sau đây không đúng trong mối quan hệ giữa vật chất và ý thức?",
+    options: [
+      "Kết hợp hài hòa lợi ích cá nhân và tập thể",
+      "Phát huy tính năng động, sáng tạo của con người",
+      "Hành động theo ý chí, cảm tính",
+      "Xuất phát từ thực tế khách quan"
+    ],
+    answer: 2
+  },
+  {
+    id: "3-20", lesson: 3, num: 20, type: "single",
+    question: "Theo quan điểm duy vật biện chứng, việc con người tạo ra \"thiên nhiên thứ hai\" là nhờ:",
+    options: [
+      "Di sản văn hóa dân tộc",
+      "Ý thức và hoạt động thực tiễn của con người",
+      "Các hiện tượng siêu nhiên",
+      "Sự phát triển của khoa học tự nhiên"
+    ],
+    answer: 1
+  },
+  {
+    id: "3-21", lesson: 3, num: 21, type: "single",
+    question: "Tại sao xã hội càng phát triển thì vai trò của ý thức ngày càng to lớn?",
+    options: [
+      "Vì trong thời đại thông tin, kinh tế tri thức, tri thức khoa học đã trở thành lực lượng sản xuất trực tiếp",
+      "Vì trình độ giáo dục ngày càng cao",
+      "Vì con người ngày càng ít phụ thuộc vào tự nhiên",
+      "Vì con người ngày càng thông minh hơn"
+    ],
+    answer: 0
+  },
+  {
+    id: "3-22", lesson: 3, num: 22, type: "multi", selectCount: 2,
+    question: "Từ mối quan hệ giữa vật chất và ý thức, hãy chọn 2 đáp án trả lời đúng cho nội dung đoạn thơ sau:\n“Không giam được trí óc / Đế quốc tù ta, ta chẳng từ / Ta còn bộ óc, ta không lo / Giam người khóa cả chân tay lại / Chẳng thể ngăn ta nghĩ tự do” (Xuân Thủy)",
+    options: [
+      "Ý thức có tính độc lập tương đối, tác động trở lại vật chất",
+      "Vật chất quyết định màu sắc của ý thức",
+      "Vật chất quyết định nội dung của ý thức",
+      "Vai trò của vật chất với ý thức"
+    ],
+    answers: [0, 3]
+  },
+  {
+    id: "3-23", lesson: 3, num: 23, type: "tf",
+    question: "Chỉ ra các phát biểu nào đúng, phát biểu nào sai:",
+    items: [
+      { text: "1) Ý thức có thể tồn tại mà không cần có sự phản ánh hiện thực khách quan thông qua bộ não.", answer: "Sai" },
+      { text: "2) Con người là kết quả của quá trình tiến hóa tự nhiên, do giới tự nhiên sinh ra nên ý thức cũng do vật chất sinh ra.", answer: "Đúng" },
+      { text: "3) Ý thức - một thuộc tính của bộ phận con người - cũng do giới tự nhiên, vật chất sinh ra.", answer: "Đúng" },
+      { text: "4) Ý thức là thuộc tính của con người nhưng hoàn toàn tách rời khỏi thế giới vật chất và không bị chi phối bởi nó.", answer: "Sai" }
+    ]
+  },
+  {
+    id: "3-24", lesson: 3, num: 24, type: "single",
+    question: "Khẳng định “Vật chất thay đổi thì sớm hay muộn, ý thức cũng phải thay đổi theo” là nội dung:",
+    options: [
+      "Vật chất quyết định sự vận động, phát triển của ý thức",
+      "Vật chất quyết định nội dung của ý thức",
+      "Vật chất quyết định màu sắc của ý thức",
+      "Vật chất quyết định nguồn gốc của ý thức"
+    ],
+    answer: 0
+  },
+  {
+    id: "3-25", lesson: 3, num: 25, type: "single",
+    question: "Khẳng định \"vật chất sinh ra, cho nên lẽ tất nhiên, ý thức - một thuộc tính của bộ phận con người - cũng do giới tự nhiên, vật chất sinh ra\" thể hiện vai trò quyết định của vật chất ở khía cạnh nào?",
+    options: [
+      "Vật chất quyết định nội dung của ý thức",
+      "Vật chất quyết định nguồn gốc của ý thức",
+      "Vật chất quyết định bản chất của ý thức",
+      "Vật chất quyết định sự vận động, phát triển của ý thức"
+    ],
+    answer: 1
+  },
+  {
+    id: "3-26", lesson: 3, num: 26, type: "multi", selectCount: 2,
+    question: "Theo quan điểm triết học Mác - Lênin, mối quan hệ giữa vật chất và ý thức là: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Vật chất và ý thức tồn tại song song",
+      "Ý thức có tính độc lập tương đối, tác động tích cực trở lại vật chất",
+      "Vật chất quyết định ý thức",
+      "Ý thức quyết định vật chất"
+    ],
+    answers: [1, 2]
+  },
+  {
+    id: "3-27", lesson: 3, num: 27, type: "single",
+    question: "Theo quan điểm duy vật biện chứng, điều gì xảy ra khi ý thức phản ánh đúng hiện thực?",
+    options: [
+      "Làm chậm tiến bộ xã hội",
+      "Làm sai lệch hiện thực",
+      "Gây tổn thất cho thực tiễn",
+      "Góp phần cải tạo hiện thực"
+    ],
+    answer: 3
+  },
+  {
+    id: "3-28", lesson: 3, num: 28, type: "single",
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, vật chất quyết định nguồn gốc của ý thức vì:",
+    options: [
+      "Ý thức có trước vật chất",
+      "Ý thức là sản phẩm của vật chất",
+      "Sự vận động của thế giới vật chất là yếu tố quyết định sự ra đời của cái vật chất",
+      "Vật chất là thuộc tính của ý thức"
+    ],
+    answer: 1
+  },
+  {
+    id: "3-29", lesson: 3, num: 29, type: "single",
+    question: "Theo quan điểm duy vật biện chứng, ý thức có thể làm biến đổi hoàn cảnh vật chất vì:",
+    options: [
+      "Vì ý thức là lực lượng vật chất",
+      "Vì ý thức là vật chất",
+      "Vì ý thức chỉ đạo hoạt động thực tiễn của con người",
+      "Vì ý thức tồn tại độc lập với vật chất"
+    ],
+    answer: 2
+  },
+  {
+    id: "3-30", lesson: 3, num: 30, type: "single",
+    question: "Khía cạnh nào dưới đây không thuộc vai trò quyết định của vật chất đối với ý thức?",
+    options: [
+      "Vật chất quyết định nguồn gốc của ý thức",
+      "Vật chất quyết định màu sắc của ý thức",
+      "Vật chất quyết định sự vận động, phát triển của ý thức",
+      "Vật chất quyết định nội dung của ý thức"
+    ],
+    answer: 1
+  },
+
+  // ==================== BÀI 4 (30 CÂU) ====================
+  {
+    id: "4-1", lesson: 4, num: 1, type: "multi", selectCount: 2,
+    question: "Điền cụm từ thích hợp vào chỗ trống để hoàn chỉnh khái niệm 'liên hệ' trong triết học: Liên hệ là phạm trù triết học chỉ ..... giữa các sự vật, hiện tượng hay giữa các mặt của một hiện tượng trong thế giới. (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Sự ràng buộc",
+      "Sự di chuyển",
+      "Sự tác động qua lại, sự chuyển hóa lẫn nhau",
+      "Sự quy định"
+    ],
+    answers: [2, 3],
+    note: "Liên hệ là phạm trù triết học chỉ sự quy định, sự tác động qua lại, sự chuyển hóa lẫn nhau giữa các sự vật, hiện tượng..."
+  },
+  {
+    id: "4-2", lesson: 4, num: 2, type: "single",
+    question: "Luận điểm sau đây về nguồn gốc của sự phát triển thuộc lập trường triết học nào: \"Mâu thuẫn tồn tại khách quan trong chính sự vật quy định sự phát triển của sự vật\".",
+    options: [
+      "Chủ nghĩa duy vật siêu hình",
+      "Chủ nghĩa duy vật biện chứng",
+      "Chủ nghĩa duy tâm khách quan",
+      "Chủ nghĩa duy tâm chủ quan"
+    ],
+    answer: 1
+  },
+  {
+    id: "4-3", lesson: 4, num: 3, type: "multi", selectCount: 2,
+    question: "Theo quan điểm duy vật biện chứng, tính khách quan của sự phát triển được thể hiện ở: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Sự phát triển không phụ thuộc vào ý thức con người",
+      "Sự phát triển là do sự thay đổi về lượng của sự vật gây nên",
+      "Sự phát triển do lực lượng siêu nhiên quyết định",
+      "Nguồn gốc phát triển nằm ngay trong bản thân sự vật"
+    ],
+    answers: [0, 3]
+  },
+  {
+    id: "4-4", lesson: 4, num: 4, type: "multi", selectCount: 2,
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, sự phát triển có những đặc điểm: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Diễn ra theo đường xoáy ốc",
+      "Phát triển chỉ là tăng, giảm đơn thuần về mặt lượng, mà không có sự biến đổi về chất",
+      "Phát triển bao hàm cả trong nó những quanh co phức tạp nhất định",
+      "Chỉ là sự tăng, giảm về lượng"
+    ],
+    answers: [0, 2]
+  },
+  {
+    id: "4-5", lesson: 4, num: 5, type: "single",
+    question: "Quan điểm nào đánh tráo các mối liên hệ cơ bản thành không cơ bản hoặc ngược lại?",
+    options: [
+      "Trường phái vô thần",
+      "Thuật ngụy biện",
+      "Phép duy tâm",
+      "Chủ nghĩa thực dụng"
+    ],
+    answer: 1
+  },
+  {
+    id: "4-6", lesson: 4, num: 6, type: "multi", selectCount: 2,
+    question: "Vận dụng quan điểm toàn diện và quan điểm phát triển trong việc đánh giá thành công của một người, chúng ta nên: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Bỏ qua yếu tố may mắn và hoàn cảnh xã hội",
+      "Nhìn vào thành tích hiện tại",
+      "Đánh giá người đó trong mối quan hệ với nhiều khía cạnh của cuộc sống",
+      "Xem xét sự phát triển của người đó qua các giai đoạn khác nhau của cuộc đời"
+    ],
+    answers: [2, 3]
+  },
+  {
+    id: "4-7", lesson: 4, num: 7, type: "single",
+    question: "Đâu là quan điểm của chủ nghĩa duy vật biện chứng về mối quan hệ giữa cái chung và cái riêng?",
+    options: [
+      "Cái chung tồn tại khách quan, bên ngoài cái riêng",
+      "Cái riêng tồn tại khách quan không bao chứa cái chung",
+      "Cái riêng không bao chứa cái chung nào",
+      "Không có cái chung thuần túy tồn tại ngoài cái riêng, cái chung tồn tại thông qua cái riêng"
+    ],
+    answer: 3
+  },
+  {
+    id: "4-8", lesson: 4, num: 8, type: "single",
+    question: "Luận điểm sau đây thuộc lập trường triết học nào: \"Mối liên hệ nhân quả là do cảm giác con người quy định\"?",
+    options: [
+      "Chủ nghĩa duy vật siêu hình",
+      "Chủ nghĩa duy vật biện chứng",
+      "Chủ nghĩa duy tâm khách quan",
+      "Chủ nghĩa duy tâm chủ quan"
+    ],
+    answer: 3
+  },
+  {
+    id: "4-9", lesson: 4, num: 9, type: "single",
+    question: "Luận điểm sau đây là của trường phái triết học nào: Mối liên hệ nhân quả tồn tại khách quan phổ biến và tất yếu trong thế giới vật chất.",
+    options: [
+      "Chủ nghĩa duy vật siêu hình",
+      "Chủ nghĩa duy tâm khách quan",
+      "Chủ nghĩa duy tâm chủ quan",
+      "Chủ nghĩa duy vật biện chứng"
+    ],
+    answer: 3
+  },
+  {
+    id: "4-10", lesson: 4, num: 10, type: "single",
+    question: "Việc áp dụng máy móc các nguyên tắc chung vào mọi hoàn cảnh cụ thể mà không xét đến đặc điểm riêng của từng trường hợp sẽ dẫn đến sai lầm nào sau đây?",
+    options: [
+      "Bệnh giáo điều",
+      "Bệnh thành tích",
+      "Bệnh hình thức",
+      "Bệnh kinh nghiệm"
+    ],
+    answer: 0
+  },
+  {
+    id: "4-11", lesson: 4, num: 11, type: "tf",
+    question: "Chỉ ra các luận điểm nào đúng, luận điểm nào sai về quan hệ Nhân quả:",
+    items: [
+      { text: "1) Một kết quả chỉ có thể được gây nên do các nguyên nhân khác nhau.", answer: "Sai" },
+      { text: "2) Một nguyên nhân nhất định trong những điều kiện hoàn cảnh nhất định chỉ có thể gây ra kết quả nhất định.", answer: "Đúng" },
+      { text: "3) Một nguyên nhân có thể gây ra nhiều kết quả khác nhau tùy thuộc vào hoàn cảnh cụ thể.", answer: "Đúng" },
+      { text: "4) Nguyên nhân giống nhau trong những điều kiện giống nhau thì kết quả về cơ bản giống nhau.", answer: "Đúng" }
+    ]
+  },
+  {
+    id: "4-12", lesson: 4, num: 12, type: "single",
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, vì sao khi cải tạo sự vật, ta cần căn cứ vào bản chất?",
+    options: [
+      "Vì bản chất dễ thay đổi",
+      "Vì bản chất không quan trọng bằng hiện tượng",
+      "Vì bản chất là yếu tố bề ngoài",
+      "Vì bản chất quy định sự phát triển của sự vật"
+    ],
+    answer: 3
+  },
+  {
+    id: "4-13", lesson: 4, num: 13, type: "single",
+    question: "Một hình thức có thể chứa đựng nhiều nội dung khác nhau. Điều này thể hiện:",
+    options: [
+      "Mối quan hệ bất biến giữa nội dung và hình thức",
+      "Sự thống nhất hoàn toàn giữa nội dung và hình thức",
+      "Tính độc lập tuyệt đối giữa nội dung và hình thức",
+      "Mối quan hệ biện chứng giữa nội dung và hình thức"
+    ],
+    answer: 3
+  },
+  {
+    id: "4-14", lesson: 4, num: 14, type: "single",
+    question: "Thêm cụm từ nào vào chỗ trống của câu sau để được một luận điểm của chủ nghĩa duy vật biện chứng: Quan hệ giữa phạm trù triết học và phạm trù của các khoa học cụ thể là quan hệ giữa ....(1).... và ....(2)....",
+    options: [
+      "1- cái chung, 2- cái riêng",
+      "1- cái riêng, 2- cái riêng",
+      "1- cái riêng, 2- cái chung",
+      "1- cái chung, 2- cái chung"
+    ],
+    answer: 0
+  },
+  {
+    id: "4-15", lesson: 4, num: 15, type: "multi", selectCount: 2,
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, mối liên hệ là gì? (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Là sự tác động lẫn nhau, chi phối, chuyển hóa lẫn nhau một cách khách quan, phổ biến, nhiều vẻ giữa các mặt, quá trình của sự vật, hiện tượng hoặc giữa các sự vật, hiện tượng",
+      "Là sự tác động lẫn nhau, có tính khách quan, phổ biến, nhiều vẻ, không thể chuyển hóa cho nhau",
+      "Là sự thừa nhận rằng giữa các mặt của sự vật, hiện tượng và giữa các sự vật với nhau trong thực tế khách quan không có mối liên hệ nào cả",
+      "Là chỉ sự ảnh hưởng qua lại của các yếu tố, bộ phận trong sự vật và giữa các sự vật, hiện tượng"
+    ],
+    answers: [0, 3]
+  },
+  {
+    id: "4-16", lesson: 4, num: 16, type: "tf",
+    question: "Chỉ ra các phát biểu nào đúng, phát biểu nào sai:",
+    items: [
+      { text: "1) Chủ nghĩa duy vật biện chứng khẳng định mọi sự vật đều tồn tại trong mối liên hệ với các sự vật khác.", answer: "Đúng" },
+      { text: "2) Chủ nghĩa duy vật biện chứng khẳng định nguồn gốc mối liên hệ giữa các sự vật và hiện tượng là do tính thống nhất vật chất của thế giới.", answer: "Đúng" },
+      { text: "3) Chủ nghĩa duy vật biện chứng khẳng định chỉ có một số sự vật nhất định mới tồn tại trong mối liên hệ với nhau, còn lại là độc lập.", answer: "Sai" },
+      { text: "4) Chủ nghĩa duy vật biện chứng khẳng định mối liên hệ giữa các sự vật là kết quả của sự tác động qua lại và chuyển hóa lẫn nhau.", answer: "Đúng" }
+    ]
+  },
+  {
+    id: "4-17", lesson: 4, num: 17, type: "single",
+    question: "Trong những luận điểm sau, đâu là định nghĩa về sự phát triển theo quan điểm của chủ nghĩa duy vật biện chứng?",
+    options: [
+      "Nguyện vọng, ý chí của con người tự nó tác động đến sự phát triển",
+      "Phát triển là phạm trù chỉ sự vận động của các sự vật",
+      "Phát triển là phạm trù chỉ sự liên hệ giữa các sự vật",
+      "Phát triển là phạm trù chỉ quá trình vận động tiến lên từ thấp đến cao, từ đơn giản đến phức tạp, từ kém hoàn thiện đến hoàn thiện hơn của các sự vật"
+    ],
+    answer: 3
+  },
+  {
+    id: "4-18", lesson: 4, num: 18, type: "multi", selectCount: 2,
+    question: "Theo quan điểm duy vật biện chứng, đối với sự vận động và phát triển của sự vật, các mối liên hệ: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Đều có vai trò như nhau",
+      "Không thể thay đổi",
+      "Có vai trò và vị trí khác nhau",
+      "Có thể chuyển hóa lẫn nhau"
+    ],
+    answers: [2, 3]
+  },
+  {
+    id: "4-19", lesson: 4, num: 19, type: "multi", selectCount: 2,
+    question: "Nguyên lý phát triển đòi hỏi khi xem xét sự vật phải: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Xem xét sự vật tách rời khỏi mối liên hệ với các sự vật khác",
+      "Xem xét sự vật trong trạng thái động",
+      "Tìm ra xu hướng vận động biến đổi chuyển hóa của sự vật",
+      "Phủ nhận sự ra đời của cái mới"
+    ],
+    answers: [1, 2]
+  },
+  {
+    id: "4-20", lesson: 4, num: 20, type: "multi", selectCount: 2,
+    question: "Khi vận dụng quan điểm toàn diện và quan điểm phát triển để giải quyết khó khăn, chúng ta cần: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Chỉ tập trung vào một khía cạnh của vấn đề",
+      "Bình tĩnh xem xét mọi nhân tố tác động",
+      "Bỏ qua các yếu tố không quan trọng",
+      "Tìm kiếm hướng giải quyết hợp lý"
+    ],
+    answers: [1, 3]
+  },
+  {
+    id: "4-21", lesson: 4, num: 21, type: "single",
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, luận điểm nào sau đây là đúng?",
+    options: [
+      "Chỉ có cái tất yếu mới có nguyên nhân.",
+      "Những hiện tượng chưa nhận thức được nguyên nhân là cái ngẫu nhiên.",
+      "Ngẫu nhiên và tất nhiên đều có nguyên nhân",
+      "Những hiện tượng nhận thức được nguyên nhân đều trở thành cái tất yếu."
+    ],
+    answer: 2
+  },
+  {
+    id: "4-22", lesson: 4, num: 22, type: "single",
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, trong quan hệ biện chứng giữa khả năng và hiện thực là:",
+    options: [
+      "Chỉ có hiện thực mới biến thành khả năng",
+      "Không thể chuyển hóa cho nhau trong quá trình phát triển của sự vật",
+      "Chỉ có khả năng mới biến thành hiện thực",
+      "Có thể chuyển hóa cho nhau trong quá trình phát triển của sự vật"
+    ],
+    answer: 3
+  },
+  {
+    id: "4-23", lesson: 4, num: 23, type: "tf",
+    question: "Chỉ ra các phát biểu nào đúng, phát biểu nào sai về Chủ nghĩa duy tâm khách quan:",
+    items: [
+      { text: "1) Chủ nghĩa duy tâm khách quan cho rằng mối liên hệ giữa các sự vật, hiện tượng trong thế giới là biểu hiện của mối liên hệ giữa các ý niệm.", answer: "Đúng" },
+      { text: "2) Chủ nghĩa duy tâm khách quan cho rằng các sự vật, hiện tượng không có mối liên hệ với nhau, mà tồn tại một cách độc lập, biệt lập.", answer: "Sai" },
+      { text: "3) Chủ nghĩa duy tâm khách quan cho rằng con người có thể tự mình xây dựng nên mối liên hệ giữa các sự vật hiện tượng thông qua kinh nghiệm cảm tính.", answer: "Sai" },
+      { text: "4) Chủ nghĩa duy tâm khách quan cho rằng các mối liên hệ giữa sự vật, hiện tượng là kết quả của quá trình vận động và phát triển nội tại của chính bản thân chúng.", answer: "Sai" }
+    ]
+  },
+  {
+    id: "4-24", lesson: 4, num: 24, type: "single",
+    question: "Điền cụm từ thích hợp vào chỗ trống của câu sau để được khái niệm ngẫu nhiên: \"Ngẫu nhiên là phạm trù triết học dùng để chỉ (1)..., do nguyên nhân, (2)... quy định nên có thể xuất hiện, có thể không xuất hiện; có thể xuất hiện thế này hoặc có thể xuất hiện thế khác\".",
+    options: [
+      "1- nguyên nhân, 2- hoàn cảnh bên ngoài",
+      "1- mối liên hệ bên ngoài, 2- mối liên hệ bên trong",
+      "1- mối liên hệ bên ngoài, 2- mối liên hệ ngẫu nhiên",
+      "1- mối liên hệ không bản chất, 2- hoàn cảnh bên ngoài"
+    ],
+    answer: 3
+  },
+  {
+    id: "4-25", lesson: 4, num: 25, type: "multi", selectCount: 2,
+    question: "Theo quan điểm duy vật biện chứng, nguồn gốc của sự phát triển là: (Chọn 2 đáp án đúng)",
+    options: [
+      "Sự đấu tranh của các mặt đối lập trong bản thân sự vật",
+      "Ý thức con người",
+      "Lực lượng siêu nhiên",
+      "Nguồn gốc phát triển nằm ngay trong bản thân sự vật"
+    ],
+    answers: [0, 3]
+  },
+  {
+    id: "4-26", lesson: 4, num: 26, type: "multi", selectCount: 2,
+    question: "Theo quan điểm duy vật biện chứng, vận dụng trong nhận thức và hoạt động thực tiễn phải dựa vào cái chung vì: (Chọn 2 đáp án đúng)",
+    options: [
+      "Vì cái chung luôn đúng trong mọi hoàn cảnh",
+      "Vì cái chung dễ hiểu và dễ áp dụng hơn cái riêng",
+      "Vì cái chung là bản chất, sâu sắc, chi phối cái riêng",
+      "Vì cái chung mang tính khách quan"
+    ],
+    answers: [2, 3]
+  },
+  {
+    id: "4-27", lesson: 4, num: 27, type: "single",
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, trong quan hệ biện chứng giữa nội dung và hình thức, yếu tố nào giữ vai trò quyết định?",
+    options: [
+      "Nội dung",
+      "Hình thức",
+      "Điều kiện",
+      "Phương pháp"
+    ],
+    answer: 0
+  },
+  {
+    id: "4-28", lesson: 4, num: 28, type: "single",
+    question: "Luận điểm sau đây thuộc lập trường triết học nào: \"Tất nhiên và ngẫu nhiên tồn tại khách quan nhưng tách rời nhau, không có liên quan gì với nhau\".",
+    options: [
+      "Chủ nghĩa duy tâm chủ quan",
+      "Chủ nghĩa duy tâm khách quan",
+      "Chủ nghĩa duy vật biện chứng",
+      "Chủ nghĩa duy vật siêu hình"
+    ],
+    answer: 3
+  },
+  {
+    id: "4-29", lesson: 4, num: 29, type: "single",
+    question: "Trong xã hội, yếu tố nào đóng vai trò quan trọng trong việc biến khả năng thành hiện thực?",
+    options: [
+      "Yếu tố khách quan",
+      "Điều kiện tự nhiên",
+      "Các quy luật tự nhiên",
+      "Hoạt động có ý thức của con người"
+    ],
+    answer: 3
+  },
+  {
+    id: "4-30", lesson: 4, num: 30, type: "single",
+    question: "Nguyên lý cơ bản của phép biện chứng duy vật là nguyên lý nào?",
+    options: [
+      "Nguyên lý về sự tồn tại khách quan của vật chất",
+      "Nguyên lý về tính liên tục và tính gián đoạn của thế giới vật chất",
+      "Nguyên lý về sự vận động và đứng im của các sự vật",
+      "Nguyên lý về mối liên hệ phổ biến và về sự phát triển"
+    ],
+    answer: 3
+  },
+
+  // ==================== BÀI 5 (30 CÂU) ====================
+  {
+    id: "5-1", lesson: 5, num: 1, type: "single",
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, luận điểm nào sau đây là sai?",
+    options: [
+      "Chất là tính quy định vốn có của sự vật",
+      "Chất tồn tại khách quan gắn liền với sự vật",
+      "Chất tồn tại khách quan bên ngoài sự vật",
+      "Không có chất thuần túy bên ngoài sự vật"
+    ],
+    answer: 2
+  },
+  {
+    id: "5-2", lesson: 5, num: 2, type: "single",
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, luận điểm nào sau đây là sai?",
+    options: [
+      "Mỗi sự vật có nhiều thuộc tính",
+      "Thuộc tính của sự vật bộc lộ thông qua sự tác động giữa các sự vật",
+      "Thuộc tính của sự vật là những đặc tính vốn có của sự vật",
+      "Thuộc tính của sự vật không phải là cái vốn có của sự vật"
+    ],
+    answer: 3
+  },
+  {
+    id: "5-3", lesson: 5, num: 3, type: "single",
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, luận điểm nào sau đây là đúng?",
+    options: [
+      "Chất không có tác động gì đến sự thay đổi của lượng",
+      "Phát triển của sự vật chỉ bao hàm sự thay đổi về chất",
+      "Không phải sự biến đổi về chất nào cũng là kết quả của sự biến đổi về lượng",
+      "Sự biến đổi về chất là kết quả sự biến đổi về lượng của sự vật"
+    ],
+    answer: 3
+  },
+  {
+    id: "5-4", lesson: 5, num: 4, type: "single",
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, trong phủ định biện chứng, cái mới ra đời như thế nào so với cái cũ?",
+    options: [
+      "Giống hệt cái cũ",
+      "Luôn kém tiến bộ hơn",
+      "Hoàn toàn khác biệt, không liên quan",
+      "Có kế thừa và cải tạo những yếu tố tích cực"
+    ],
+    answer: 3
+  },
+  {
+    id: "5-5", lesson: 5, num: 5, type: "single",
+    question: "Theo quan điểm duy vật biện chứng, sự phát triển của sự vật, hiện tượng là kết quả của yếu tố nào?",
+    options: [
+      "Sự đồng nhất hoàn toàn giữa các mặt đối lập",
+      "Sự ổn định tuyệt đối của sự vật",
+      "Sự đấu tranh giữa các mặt đối lập",
+      "Sự loại bỏ tất cả các mâu thuẫn"
+    ],
+    answer: 2
+  },
+  {
+    id: "5-6", lesson: 5, num: 6, type: "single",
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, mỗi lần phủ định diễn ra gắn liền với yếu tố nào?",
+    options: [
+      "Sự đồng thuận tuyệt đối",
+      "Sự đấu tranh giữa các mặt đối lập",
+      "Sự giữ nguyên trạng thái cũ",
+      "Sự loại bỏ tất cả yếu tố cũ"
+    ],
+    answer: 1
+  },
+  {
+    id: "5-7", lesson: 5, num: 7, type: "multi", selectCount: 2,
+    question: "Theo quan điểm duy vật biện chứng, nguyên tắc giải quyết mâu thuẫn bằng: (Chọn 2 đáp án đúng)",
+    options: [
+      "Áp đặt giải pháp chủ quan",
+      "Không điều hòa mâu thuẫn",
+      "Đấu tranh giữa các mặt đối lập",
+      "Bỏ qua điều kiện khách quan"
+    ],
+    answers: [1, 2]
+  },
+  {
+    id: "5-8", lesson: 5, num: 8, type: "multi", selectCount: 2,
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, nguồn gốc của sự phát triển là: (Chọn 2 đáp án đúng)",
+    options: [
+      "Nguồn gốc phát triển nằm ngay trong bản thân sự vật",
+      "Lực lượng siêu nhiên",
+      "Sự đấu tranh của các mặt đối lập trong bản thân sự vật",
+      "Ý thức con người"
+    ],
+    answers: [0, 2]
+  },
+  {
+    id: "5-9", lesson: 5, num: 9, type: "multi", selectCount: 2,
+    question: "Theo quy luật thống nhất và đấu tranh của các mặt đối lập, phát triển diễn ra như thế nào? (Chọn 2 đáp án đúng)",
+    options: [
+      "Thống nhất và đấu tranh giữa các mặt đối lập là nguồn gốc vận động và phát triển của sự vật",
+      "Phát triển chỉ xảy ra khi loại bỏ hoàn toàn một mặt đối lập",
+      "Các mặt đối lập luôn loại trừ nhau, không thể cùng tồn tại trong một sự vật",
+      "Phát triển là kết quả của sự đấu tranh và chuyển hóa giữa các mặt đối lập"
+    ],
+    answers: [0, 3]
+  },
+  {
+    id: "5-10", lesson: 5, num: 10, type: "multi", selectCount: 2,
+    question: "Theo quan điểm duy vật biện chứng, mâu thuẫn biện chứng tồn tại khách quan vì: (Chọn 2 đáp án đúng)",
+    options: [
+      "Vì nó nằm trong bản thân sự vật, không phụ thuộc ý muốn con người",
+      "Vì nó chỉ tồn tại trong các hiện tượng xã hội phức tạp",
+      "Vì nó xuất hiện trong mọi lĩnh vực tự nhiên, xã hội và tư duy",
+      "Vì nó được con người tạo ra để giải thích hiện tượng"
+    ],
+    answers: [0, 2]
+  },
+  {
+    id: "5-11", lesson: 5, num: 11, type: "single",
+    question: "Sự tác động theo xu hướng nào thì được gọi là sự đấu tranh của các mặt đối lập?",
+    options: [
+      "Ràng buộc nhau",
+      "Đấu tranh với nhau",
+      "Nương tựa nhau",
+      "Phủ định, bài trừ nhau"
+    ],
+    answer: 3
+  },
+  {
+    id: "5-12", lesson: 5, num: 12, type: "single",
+    question: "Sự phát triển của xã hội loài người diễn ra bởi sự thay thế lẫn nhau của các hình thái kinh tế - xã hội từ thấp đến cao. Sự thay thế ấy là biểu hiện của quá trình:",
+    options: [
+      "Thống nhất và đấu tranh của các mặt đối lập",
+      "Phủ định của phủ định",
+      "Lượng đổi dẫn đến chất đổi",
+      "Nhân quả"
+    ],
+    answer: 1
+  },
+  {
+    id: "5-13", lesson: 5, num: 13, type: "single",
+    question: "Trong xã hội chiếm hữu nô lệ, mâu thuẫn giữa giai cấp thống trị (giai cấp chủ nô) và giai cấp bị trị (giai cấp nô lệ) là biểu hiện của quy luật nào?",
+    options: [
+      "Quy luật lượng - chất",
+      "Quy luật phủ định của phủ định",
+      "Quy luật thống nhất và đấu tranh giữa các mặt đối lập",
+      "Quy luật chuyển hóa từ những thay đổi về lượng dẫn đến sự thay đổi về chất và ngược lại"
+    ],
+    answer: 2
+  },
+  {
+    id: "5-14", lesson: 5, num: 14, type: "single",
+    question: "Trong hoạt động thực tiễn, sai lầm của sự chủ quan, nóng vội là do không tôn trọng quy luật nào?",
+    options: [
+      "Quy luật mâu thuẫn",
+      "Quy luật chuyển hóa từ những thay đổi về lượng dẫn đến sự thay đổi về chất và ngược lại",
+      "Quy luật chất - lượng",
+      "Quy luật phủ định của phủ định"
+    ],
+    answer: 1
+  },
+  {
+    id: "5-15", lesson: 5, num: 15, type: "single",
+    question: "Từ nội dung quy luật thống nhất và đấu tranh của các mặt đối lập, không nên nóng vội hoặc bảo thủ trong giải quyết mâu thuẫn vì:",
+    options: [
+      "Vì mâu thuẫn không quan trọng",
+      "Vì giải quyết mâu thuẫn phải căn cứ vào điều kiện chín muồi",
+      "Vì mâu thuẫn luôn tồn tại mãi mãi",
+      "Vì mâu thuẫn là hiện tượng tạm thời"
+    ],
+    answer: 1
+  },
+  {
+    id: "5-16", lesson: 5, num: 16, type: "multi", selectCount: 2,
+    question: "Từ nội dung quy luật phủ định của phủ định, kế thừa biện chứng khác với kế thừa siêu hình ở chỗ nào? (Chọn 2 đáp án đúng)",
+    options: [
+      "Bổ sung yếu tố hợp lý trong cái mới",
+      "Giữ nguyên mọi thứ như cũ",
+      "Loại bỏ hoàn toàn cái cũ",
+      "Giữ lại yếu tố tích cực của cái cũ"
+    ],
+    answers: [0, 3]
+  },
+  {
+    id: "5-17", lesson: 5, num: 17, type: "multi", selectCount: 2,
+    question: "Từ nội dung quy luật chuyển hóa từ những thay đổi về lượng dẫn đến sự thay đổi về chất và ngược lại, bước nhảy là: (Chọn 2 đáp án đúng)",
+    options: [
+      "Là sự tích lũy nhỏ nhặt về lượng không dẫn đến thay đổi lớn",
+      "Là bước ngoặt trong quá trình vận động, chấm dứt giai đoạn thay đổi về lượng",
+      "Là giai đoạn chuyển hóa cơ bản về chất do sự thay đổi về lượng trước đó gây ra",
+      "Là sự thay đổi liên tục không gián đoạn trong quá trình phát triển"
+    ],
+    answers: [1, 2]
+  },
+  {
+    id: "5-18", lesson: 5, num: 18, type: "multi", selectCount: 2,
+    question: "Từ nội dung quy luật chuyển hóa từ những sự thay đổi về lượng dẫn đến sự thay đổi về chất và ngược lại, vận dụng trong hoạt động thực tiễn, cần tránh tư tưởng nào? (Chọn 2 đáp án đúng)",
+    options: [
+      "Bảo thủ, không dám thực hiện bước nhảy dù lượng đã đủ",
+      "Nôn nóng, muốn thay đổi chất ngay lập tức dù lượng chưa đủ",
+      "Tích cực, chủ động trong việc tạo ra bước nhảy",
+      "Linh hoạt trong việc lựa chọn điểm thay đổi"
+    ],
+    answers: [0, 1]
+  },
+  {
+    id: "5-19", lesson: 5, num: 19, type: "multi", selectCount: 2,
+    question: "Từ nội dung quy luật phủ định của phủ định, đặc điểm nào sau đây không phải của phủ định biện chứng? (Chọn 2 đáp án đúng)",
+    options: [
+      "Làm tiền đề cho sự phát triển tiếp theo",
+      "Tạo ra kết quả cuối cùng trong quá trình vận động",
+      "Phủ định sạch trơn, không kế thừa",
+      "Có kế thừa những yếu tố tích cực"
+    ],
+    answers: [1, 2]
+  },
+  {
+    id: "5-20", lesson: 5, num: 20, type: "single",
+    question: "Nội dung quy luật chuyển hóa từ những thay đổi về lượng dẫn đến sự thay đổi về chất và ngược lại thể hiện:",
+    options: [
+      "Mọi đối tượng đều là sự thống nhất của hai mặt đối lập chất và lượng",
+      "Chất mới ra đời sẽ không tiếp tục tác động trở lại duy trì sự thay đổi của lượng",
+      "Sự thay đổi về chất luôn diễn ra trước sự thay đổi về lượng",
+      "Chất quyết định lượng một cách tuyệt đối"
+    ],
+    answer: 0
+  },
+  {
+    id: "5-21", lesson: 5, num: 21, type: "multi", selectCount: 2,
+    question: "Mâu thuẫn biện chứng là khái niệm dùng để chỉ: (Chọn 2 đáp án đúng)",
+    options: [
+      "Sự thay đổi về chất của sự vật, hiện tượng",
+      "Sự tác động theo cách vận động, đối lập, mâu thuẫn lẫn nhau giữa các mặt đối lập",
+      "Sự liên hệ, tác động theo cách vừa thống nhất, vừa đấu tranh giữa các mặt đối lập",
+      "Sự đối lập hoàn toàn giữa các sự vật, hiện tượng"
+    ],
+    answers: [1, 2]
+  },
+  {
+    id: "5-22", lesson: 5, num: 22, type: "single",
+    question: "Quy luật phủ định của phủ định phản ánh đặc điểm nào của sự phát triển?",
+    options: [
+      "Sự thay đổi không kế thừa từ cái cũ",
+      "Sự vận động theo chu kỳ khép kín",
+      "Sự phát triển diễn ra một cách ngẫu nhiên",
+      "Sự phát triển đi lên theo hình xoáy ốc"
+    ],
+    answer: 3
+  },
+  {
+    id: "5-23", lesson: 5, num: 23, type: "multi", selectCount: 2,
+    question: "Quá trình xây dựng chủ nghĩa xã hội \"bỏ qua chế độ tư bản chủ nghĩa\" ở Việt Nam trên cơ sở vận dụng nội dung quy luật phủ định của phủ định được hiểu như thế nào? (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Phủ định chủ nghĩa tư bản là yêu cầu của thực tiễn Việt Nam",
+      "Phủ định chủ nghĩa tư bản bằng tư duy siêu hình",
+      "Phủ định chủ nghĩa tư bản là quá trình khó khăn, phức tạp",
+      "Phủ định hoàn toàn hình thái kinh tế - xã hội tư bản chủ nghĩa"
+    ],
+    answers: [0, 2]
+  },
+  {
+    id: "5-24", lesson: 5, num: 24, type: "single",
+    question: "Câu ca dao: \"Một cây làm chẳng nên non; Ba cây chụm lại nên hòn núi cao\" thể hiện nội dung quy luật nào của phép biện chứng duy vật?",
+    options: [
+      "Quy luật mâu thuẫn",
+      "Quy luật chuyển hóa từ những sự thay đổi về lượng dẫn đến sự thay đổi về chất và ngược lại",
+      "Quy luật phủ định của phủ định",
+      "Quy luật chất - lượng"
+    ],
+    answer: 1
+  },
+  {
+    id: "5-25", lesson: 5, num: 25, type: "multi", selectCount: 2,
+    question: "Ý nghĩa phương pháp luận của quy luật chuyển hóa từ những sự thay đổi về lượng dẫn đến sự thay đổi về chất và ngược lại, thể hiện ở: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Không cần chú ý đến điều kiện chủ quan khi thực hiện bước nhảy",
+      "Phải biết tích lũy về lượng để có biến đổi về chất",
+      "Cần xác định quy mô và nhịp điệu bước nhảy một cách khách quan, khoa học",
+      "Thực hiện bước nhảy không cần điều kiện chín muồi"
+    ],
+    answers: [1, 2]
+  },
+  {
+    id: "5-26", lesson: 5, num: 26, type: "single",
+    question: "Lênin nói quy luật mâu thuẫn có vị trí như thế nào trong phép biện chứng duy vật?",
+    options: [
+      "Là hạt nhân của phép biện chứng duy vật, vạch ra nguồn gốc bên trong của sự vận động và phát triển",
+      "Vạch ra phương thức của sự phát triển",
+      "Vạch ra cách thức của sự phát triển",
+      "Vạch ra xu hướng của sự phát triển"
+    ],
+    answer: 0
+  },
+  {
+    id: "5-27", lesson: 5, num: 27, type: "multi", selectCount: 2,
+    question: "Thống nhất giữa các mặt đối lập là: (Chọn 2 đáp án đúng)",
+    options: [
+      "Sự phát triển diễn ra không ngừng của sự vật, hiện tượng",
+      "Các mặt đối lập cần đến nhau, nương tựa vào nhau, làm tiền đề cho nhau tồn tại",
+      "Sự tác động qua lại theo hướng bài trừ, phủ định lẫn nhau",
+      "Các mặt đối lập tác động ngang nhau"
+    ],
+    answers: [1, 3],
+    note: "Thống nhất của các mặt đối lập bao hàm: nương tựa làm tiền đề cho nhau tồn tại; tác động ngang nhau (cân bằng); và sự tương đồng, đồng nhất."
+  },
+  {
+    id: "5-28", lesson: 5, num: 28, type: "multi", selectCount: 2,
+    question: "Yếu tố tạo thành mâu thuẫn biện chứng là: (Chọn 2 đáp án đúng)",
+    options: [
+      "Các bộ phận, thuộc tính cùng tồn tại khách quan trong mỗi sự vật, hiện tượng",
+      "Sự thống nhất tuyệt đối giữa các mặt đối lập",
+      "Các yếu tố độc lập không liên quan đến nhau",
+      "Các mặt đối lập có khuynh hướng biến đổi trái ngược nhau"
+    ],
+    answers: [0, 3]
+  },
+  {
+    id: "5-29", lesson: 5, num: 29, type: "multi", selectCount: 2,
+    question: "Vị trí của quy luật phủ định của phủ định trong phép biện chứng duy vật? (Chọn 2 đáp án đúng)",
+    options: [
+      "Chỉ ra cách thức của sự phát triển",
+      "Chỉ ra khuynh hướng của sự phát triển",
+      "Chỉ ra hình thức của sự phát triển",
+      "Chỉ ra nguồn gốc của sự phát triển"
+    ],
+    answers: [1, 2],
+    note: "Quy luật phủ định của phủ định chỉ ra khuynh hướng và hình thức (con đường xoáy ốc) của sự phát triển."
+  },
+  {
+    id: "5-30", lesson: 5, num: 30, type: "single",
+    question: "Luận điểm nào sau đây là sai?",
+    options: [
+      "Hai mặt đối lập biện chứng của sự vật liên hệ với nhau tạo thành mâu thuẫn biện chứng",
+      "Không phải ghép bất kỳ hai mặt đối lập lại với nhau là được mâu thuẫn biện chứng",
+      "Các mặt đối lập liên hệ, tác động qua lại với nhau một cách khách quan",
+      "Ghép hai mặt đối lập lại với nhau là được mâu thuẫn biện chứng"
+    ],
+    answer: 3
+  },
+
+  // ==================== BÀI 6 (30 CÂU) ====================
+  {
+    id: "6-1", lesson: 6, num: 1, type: "multi", selectCount: 2,
+    question: "Phản ánh tích cực, sáng tạo thế giới vật chất vào bộ óc của con người là: (Chọn 2 đáp án đúng)",
+    options: [
+      "Quá trình có phát triển, bổ sung và hoàn thiện",
+      "Quá trình phức tạp, làm nảy sinh và giải quyết mâu thuẫn",
+      "Quá trình máy móc đơn giản, thụ động và nhất thời",
+      "Quá trình diễn ra ở mọi sự vật, hiện tượng"
+    ],
+    answers: [0, 1]
+  },
+  {
+    id: "6-2", lesson: 6, num: 2, type: "single",
+    question: "Theo chủ nghĩa duy vật biện chứng, nguồn gốc của nhận thức là:",
+    options: [
+      "Thế giới khách quan",
+      "Thế giới ý niệm",
+      "Bản thân con người",
+      "Thế giới vật chất và ý niệm tuyệt đối"
+    ],
+    answer: 0
+  },
+  {
+    id: "6-3", lesson: 6, num: 3, type: "single",
+    question: "Trong nhận thức lý tính, hình thức nào là cao nhất?",
+    options: [
+      "Phán đoán",
+      "Suy lý",
+      "Khái niệm",
+      "Trí giác"
+    ],
+    answer: 1
+  },
+  {
+    id: "6-4", lesson: 6, num: 4, type: "multi", selectCount: 2,
+    question: "Tri giác là hình thức nhận thức nào? (Chọn 2 đáp án đúng)",
+    options: [
+      "Phản ánh thuộc tính riêng lẻ của sự vật",
+      "Phản ánh sự vật trong trạng thái tĩnh",
+      "Phản ánh một cách tổng hợp các thuộc tính của sự vật",
+      "Phản ánh trực tiếp sự vật qua các giác quan con người"
+    ],
+    answers: [2, 3]
+  },
+  {
+    id: "6-5", lesson: 6, num: 5, type: "single",
+    question: "Tri giác khác với cảm giác ở điểm nào?",
+    options: [
+      "Là hình ảnh trừu tượng của sự vật",
+      "Tổng hợp của nhiều cảm giác, phản ánh sự vật trọn vẹn hơn",
+      "Không phản ánh sự vật",
+      "Không liên quan đến giác quan"
+    ],
+    answer: 1
+  },
+  {
+    id: "6-6", lesson: 6, num: 6, type: "multi", selectCount: 2,
+    question: "Hình thức của tư duy trừu tượng là: (Chọn 2 đáp án đúng)",
+    options: [
+      "Khái niệm",
+      "Tri giác",
+      "Biểu tượng",
+      "Suy lý"
+    ],
+    answers: [0, 3],
+    note: "Tư duy trừu tượng (nhận thức lý tính) gồm 3 hình thức: Khái niệm, Phán đoán, Suy lý."
+  },
+  {
+    id: "6-7", lesson: 6, num: 7, type: "multi", selectCount: 2,
+    question: "Trong quá trình nhận thức, thực tiễn có vai trò gì? (Chọn 2 đáp án đúng)",
+    options: [
+      "Là giai đoạn cuối cùng và không lặp lại",
+      "Không liên quan đến lý tính",
+      "Là cơ sở của nhận thức",
+      "Là động lực, mục đích và tiêu chuẩn kiểm tra chân lý"
+    ],
+    answers: [2, 3]
+  },
+  {
+    id: "6-8", lesson: 6, num: 8, type: "multi", selectCount: 2,
+    question: "Vì sao nhận thức lý tính có thể xa rời hiện thực? (Chọn 2 đáp án đúng)",
+    options: [
+      "Vì chỉ dựa vào cảm giác",
+      "Vì phản ánh gián tiếp và khái quát",
+      "Vì có thể tách rời thực tiễn",
+      "Vì không dựa vào giác quan"
+    ],
+    answers: [1, 2]
+  },
+  {
+    id: "6-9", lesson: 6, num: 9, type: "multi", selectCount: 2,
+    question: "Mối quan hệ giữa nhận thức cảm tính và lý tính là gì? (Chọn 2 đáp án đúng)",
+    options: [
+      "Thống nhất với nhau",
+      "Bổ sung cho nhau",
+      "Cái này thay thế cái kia",
+      "Đối lập nhau hoàn toàn"
+    ],
+    answers: [0, 1]
+  },
+  {
+    id: "6-10", lesson: 6, num: 10, type: "single",
+    question: "Vì sao nhận thức lý tính cần gắn liền với thực tiễn?",
+    options: [
+      "Vì thực tiễn là mục đích duy nhất của nhận thức",
+      "Vì thực tiễn tạo ra mọi hình thức nhận thức",
+      "Vì nhận thức lý tính không thể tồn tại độc lập",
+      "Vì lý tính có nguy cơ xa rời hiện thực nếu không được kiểm tra bởi thực tiễn"
+    ],
+    answer: 3
+  },
+  {
+    id: "6-11", lesson: 6, num: 11, type: "single",
+    question: "Trong con đường biện chứng của sự nhận thức chân lý, ba yếu tố nào sau đây là các giai đoạn chính?",
+    options: [
+      "Trực quan sinh động – Tư duy trừu tượng – Thực tiễn",
+      "Cảm giác – Tri giác – Biểu tượng",
+      "Trực giác – Lý trí – Trải nghiệm",
+      "Khái niệm – Phán đoán – Suy lý"
+    ],
+    answer: 0
+  },
+  {
+    id: "6-12", lesson: 6, num: 12, type: "single",
+    question: "Nếu tuyệt đối hóa vai trò của nhận thức cảm tính và phủ nhận vai trò của nhận thức lý tính, sẽ dẫn đến quan điểm nào?",
+    options: [
+      "Chủ nghĩa thực chứng",
+      "Chủ nghĩa duy lý",
+      "Chủ nghĩa kinh nghiệm",
+      "Chủ nghĩa duy cảm"
+    ],
+    answer: 3
+  },
+  {
+    id: "6-13", lesson: 6, num: 13, type: "multi", selectCount: 2,
+    question: "Nhận định nào sau đây đúng về vai trò của nhận thức lý tính đối với nhận thức cảm tính? (Chọn 2 đáp án đúng)",
+    options: [
+      "Giúp con người nhận thức bản chất của sự vật",
+      "Là hình thức cảm tính gián tiếp của sự vật",
+      "Là khâu trung gian giữa cảm giác và biểu tượng",
+      "Giúp con người nhận thức sâu sắc hơn về sự vật"
+    ],
+    answers: [0, 3]
+  },
+  {
+    id: "6-14", lesson: 6, num: 14, type: "single",
+    question: "Nhận định nào sau đây thể hiện đúng mối quan hệ giữa nhận thức và thực tiễn?",
+    options: [
+      "Thực tiễn kiểm nghiệm, hoàn thiện và thúc đẩy nhận thức phát triển sâu sắc hơn",
+      "Nhận thức không cần kiểm nghiệm thực tiễn nếu đã được tư duy lý tính chứng minh",
+      "Nhận thức càng phát triển thì vai trò của thực tiễn càng giảm",
+      "Thực tiễn và nhận thức là hai quá trình hoàn toàn độc lập"
+    ],
+    answer: 0
+  },
+  {
+    id: "6-15", lesson: 6, num: 15, type: "multi", selectCount: 2,
+    question: "Hình thức của nhận thức cảm tính gồm: (Chọn 2 đáp án đúng)",
+    options: [
+      "Khái niệm",
+      "Phán đoán",
+      "Biểu tượng",
+      "Cảm giác"
+    ],
+    answers: [2, 3],
+    note: "Nhận thức cảm tính gồm 3 hình thức: Cảm giác, Tri giác, Biểu tượng."
+  },
+  {
+    id: "6-16", lesson: 6, num: 16, type: "single",
+    question: "Khái niệm là hình thức nhận thức nào?",
+    options: [
+      "Nhận thức thông thường",
+      "Nhận thức cảm tính",
+      "Nhận thức lý tính",
+      "Nhận thức kinh nghiệm"
+    ],
+    answer: 2
+  },
+  {
+    id: "6-17", lesson: 6, num: 17, type: "multi", selectCount: 2,
+    question: "Theo chủ nghĩa duy vật biện chứng, nhận thức là một quá trình như thế nào? (Chọn 2 đáp án đúng)",
+    options: [
+      "Phức tạp và luôn phát triển",
+      "Đơn giản và ngừng phát triển",
+      "Đơn giản và bất biến",
+      "Diễn ra theo đường xoáy ốc"
+    ],
+    answers: [0, 3]
+  },
+  {
+    id: "6-18", lesson: 6, num: 18, type: "single",
+    question: "Cảm giác là hình thức đầu tiên của quá trình nhận thức nào?",
+    options: [
+      "Nhận thức lý tính",
+      "Nhận thức cảm tính",
+      "Nhận thức kinh nghiệm",
+      "Nhận thức khoa học"
+    ],
+    answer: 1
+  },
+  {
+    id: "6-19", lesson: 6, num: 19, type: "single",
+    question: "Giai đoạn đầu tiên trong quá trình nhận thức là gì?",
+    options: [
+      "Tư duy trừu tượng",
+      "Thực tiễn",
+      "Nhận thức cảm tính",
+      "Nhận thức lý tính"
+    ],
+    answer: 2
+  },
+  {
+    id: "6-20", lesson: 6, num: 20, type: "multi", selectCount: 2,
+    question: "Phán đoán là hình thức nào của tư duy trừu tượng? (Chọn 2 đáp án đúng)",
+    options: [
+      "Phản ánh khái quát sự vật",
+      "Phản ánh cảm tính sự vật",
+      "Phản ánh gián tiếp sự vật",
+      "Phản ánh trực tiếp sự vật"
+    ],
+    answers: [0, 2]
+  },
+  {
+    id: "6-21", lesson: 6, num: 21, type: "single",
+    question: "Trong quá trình nhận thức, hình thức nào sau đây xuất hiện trước?",
+    options: [
+      "Khái niệm",
+      "Phán đoán",
+      "Cảm giác",
+      "Suy lý"
+    ],
+    answer: 2
+  },
+  {
+    id: "6-22", lesson: 6, num: 22, type: "single",
+    question: "Nhận thức được chia thành mấy loại chính theo lý luận nhận thức của chủ nghĩa duy vật biện chứng?",
+    options: [
+      "5 loại",
+      "2 loại",
+      "3 loại",
+      "4 loại"
+    ],
+    answer: 1,
+    note: "Gồm nhận thức cảm tính và nhận thức lý tính (hoặc nhận thức kinh nghiệm và nhận thức lý luận)."
+  },
+  {
+    id: "6-23", lesson: 6, num: 23, type: "multi", selectCount: 2,
+    question: "Đặc điểm nào dưới đây không phải là của hoạt động thực tiễn? (Chọn 2 đáp án đúng)",
+    options: [
+      "Mang tính khái quát - lý tính",
+      "Nhằm cải tạo tự nhiên và xã hội",
+      "Mang tính lịch sử - xã hội",
+      "Là hoạt động tư duy trừu tượng"
+    ],
+    answers: [0, 3]
+  },
+  {
+    id: "6-24", lesson: 6, num: 24, type: "single",
+    question: "Nguồn gốc \"duy nhất và cuối cùng\" của nhận thức theo triết học Mác - Lênin là gì?",
+    options: [
+      "Khoa học",
+      "Thế giới khách quan",
+      "Ý thức con người",
+      "Tri giác của con người"
+    ],
+    answer: 1
+  },
+  {
+    id: "6-25", lesson: 6, num: 25, type: "multi", selectCount: 2,
+    question: "Nguyên tắc xây dựng lý luận nhận thức của chủ nghĩa duy vật biện chứng là: (Chọn 2 đáp án đúng)",
+    options: [
+      "Ý thức con người có vai trò quyết định và chi phối thế giới khách quan",
+      "Cảm giác, tri giác, ý thức nói chung là hình ảnh của thế giới khách quan",
+      "Thừa nhận sự vật khách quan tồn tại bên ngoài và độc lập với ý thức con người",
+      "Con người nhận thức được bề ngoài sinh động của sự vật hiện tượng, không nhận thức được bản chất của chúng"
+    ],
+    answers: [1, 2]
+  },
+  {
+    id: "6-26", lesson: 6, num: 26, type: "multi", selectCount: 2,
+    question: "Khách thể của nhận thức là gì? (Chọn 2 đáp án đúng)",
+    options: [
+      "Hiện thực khách quan",
+      "Thế giới vật chất",
+      "Tư tưởng của con người",
+      "Tri giác của con người"
+    ],
+    answers: [0, 1]
+  },
+  {
+    id: "6-27", lesson: 6, num: 27, type: "single",
+    question: "Theo quan điểm của chủ nghĩa duy vật biện chứng, kết quả của nhận thức kinh nghiệm là gì?",
+    options: [
+      "Tri thức thực nghiệm khoa học hoặc tri thức khái quát bản chất sự vật",
+      "Những tri thức kinh nghiệm thông thường hoặc tri thức thực nghiệm khoa học",
+      "Những tri thức kinh nghiệm thông thường hoặc tri thức mang tính quy luật",
+      "Những tri thức kinh nghiệm thông thường hoặc tri thức khái quát bản chất sự vật"
+    ],
+    answer: 1
+  },
+  {
+    id: "6-28", lesson: 6, num: 28, type: "single",
+    question: "Thực tiễn không bao gồm dạng hoạt động nào sau đây?",
+    options: [
+      "Hoạt động thực nghiệm khoa học",
+      "Hoạt động sản xuất vật chất",
+      "Hoạt động tư duy lý tính",
+      "Hoạt động chính trị xã hội"
+    ],
+    answer: 2
+  },
+  {
+    id: "6-29", lesson: 6, num: 29, type: "tf",
+    question: "Chỉ ra các phát biểu đúng/sai về Thực tiễn:",
+    items: [
+      { text: "1) Thực tiễn là cơ sở của nhận thức.", answer: "Đúng" },
+      { text: "2) Thực tiễn là tiêu chuẩn của chân lý.", answer: "Đúng" },
+      { text: "3) Thực tiễn là mục đích của nhận thức.", answer: "Đúng" },
+      { text: "4) Thực tiễn là một loại nhận thức độc lập.", answer: "Sai" }
+    ]
+  },
+  {
+    id: "6-30", lesson: 6, num: 30, type: "tf",
+    question: "Chỉ ra các phát biểu đúng/sai về Nhận thức kinh nghiệm:",
+    items: [
+      { text: "1) Nếu nhiều người cùng có chung một trải nghiệm thì điều đó chắc chắn đúng.", answer: "Sai" },
+      { text: "2) Nhận thức kinh nghiệm là nền tảng ban đầu cho quá trình hình thành tri thức của con người.", answer: "Đúng" },
+      { text: "3) Nhận thức kinh nghiệm luôn đúng vì nó dựa trên những gì ta đã trải qua.", answer: "Sai" },
+      { text: "4) Theo quan điểm của chủ nghĩa duy vật biện chứng, nhận thức kinh nghiệm là nhận thức dựa trên sự quan sát trực tiếp các sự vật, hiện tượng hay các thí nghiệm, thực nghiệm khoa học.", answer: "Đúng" }
+    ]
+  },
+
+  // ==================== BÀI 7 (30 CÂU) ====================
+  {
+    id: "7-1", lesson: 7, num: 1, type: "single",
+    question: "Khi xuất hiện mâu thuẫn gay gắt giữa lực lượng sản xuất và quan hệ sản xuất thì:",
+    options: [
+      "Quan hệ sản xuất sẽ tự động thay đổi cho phù hợp với lực lượng sản xuất",
+      "Quan hệ sản xuất được thay đổi thông qua những cuộc cải cách và các cuộc cách mạng xã hội",
+      "Quan hệ sản xuất không thể thay đổi được vì nó được bảo vệ bằng quyền lực nhà nước",
+      "Lực lượng sản xuất phải tự điều chỉnh cho phù hợp với quan hệ sản xuất"
+    ],
+    answer: 1
+  },
+  {
+    id: "7-2", lesson: 7, num: 2, type: "match",
+    question: "Ghép nối các khái niệm về Lực lượng sản xuất dưới đây:",
+    pool: [
+      "Tri thức",
+      "Phương tiện lao động",
+      "Công cụ lao động",
+      "Khoa học công nghệ"
+    ],
+    pairs: [
+      { prompt: "Người lao động (yếu tố thuộc về):", answer: "Tri thức" },
+      { prompt: "Tư liệu lao động (bao gồm):", answer: "Phương tiện lao động" },
+      { prompt: "Yếu tố \"động\" nhất trong lực lượng sản xuất là:", answer: "Công cụ lao động" },
+      { prompt: "Ngày nay, yếu tố trở thành lực lượng sản xuất trực tiếp là:", answer: "Khoa học công nghệ" }
+    ]
+  },
+  {
+    id: "7-3", lesson: 7, num: 3, type: "match",
+    question: "Ghép các định nghĩa sau khớp với các khái niệm từ 1-4:",
+    pool: [
+      "Là những phương tiện vật chất mà con người trực tiếp sử dụng để tác động vào đối tượng lao động.",
+      "Là điều kiện vật chất cần thiết để tổ chức sản xuất.",
+      "Là những yếu tố vật chất của sản xuất mà con người dùng tư liệu lao động tác động lên.",
+      "Là sự thể hiện năng lực thực tiễn cơ bản nhất - năng lực hoạt động sản xuất vật chất của con người."
+    ],
+    pairs: [
+      { prompt: "1. Công cụ lao động:", answer: "Là những phương tiện vật chất mà con người trực tiếp sử dụng để tác động vào đối tượng lao động." },
+      { prompt: "2. Tư liệu sản xuất:", answer: "Là điều kiện vật chất cần thiết để tổ chức sản xuất." },
+      { prompt: "3. Đối tượng lao động:", answer: "Là những yếu tố vật chất của sản xuất mà con người dùng tư liệu lao động tác động lên." },
+      { prompt: "4. Lực lượng sản xuất:", answer: "Là sự thể hiện năng lực thực tiễn cơ bản nhất - năng lực hoạt động sản xuất vật chất của con người." }
+    ]
+  },
+  {
+    id: "7-4", lesson: 7, num: 4, type: "match",
+    question: "Ghép các định nghĩa sau khớp với các mặt của Quan hệ sản xuất từ 1-3:",
+    pool: [
+      "Có vai trò quyết định trực tiếp đến quy mô, tốc độ, hiệu quả của nền sản xuất",
+      "Quy định địa vị kinh tế - xã hội của các tập đoàn người trong sản xuất",
+      "Kích thích trực tiếp lợi ích con người; thúc đẩy tốc độ, nhịp điệu sản xuất"
+    ],
+    pairs: [
+      { prompt: "1. Quan hệ về tổ chức và quản lý sản xuất:", answer: "Có vai trò quyết định trực tiếp đến quy mô, tốc độ, hiệu quả của nền sản xuất" },
+      { prompt: "2. Quan hệ sở hữu về tư liệu sản xuất:", answer: "Quy định địa vị kinh tế - xã hội của các tập đoàn người trong sản xuất" },
+      { prompt: "3. Quan hệ về phân phối sản phẩm lao động:", answer: "Kích thích trực tiếp lợi ích con người; thúc đẩy tốc độ, nhịp điệu sản xuất" }
+    ]
+  },
+  {
+    id: "7-5", lesson: 7, num: 5, type: "match",
+    question: "Điền nội dung vào ô tương ứng:\nC.Mác viết: “Cái cối xay quay bằng tay đưa lại cho xã hội có ............., cái cối xay chạy bằng hơi nước đưa lại cho xã hội có nhà tư bản công nghiệp”.",
+    pool: [
+      "lãnh chúa",
+      "chủ nô",
+      "nông dân",
+      "công nhân"
+    ],
+    pairs: [
+      { prompt: "Từ còn thiếu trong dấu ba chấm là:", answer: "lãnh chúa" }
+    ]
+  },
+  {
+    id: "7-6", lesson: 7, num: 6, type: "match",
+    question: "Điền từ thích hợp vào chỗ trống:\n“Những thời đại kinh tế khác nhau không phải ở chỗ chúng sản xuất ra cái gì mà là ở chỗ chúng sản xuất bằng cách nào, với những _______ nào”.",
+    pool: [
+      "tư liệu lao động",
+      "đối tượng lao động",
+      "quan hệ sản xuất",
+      "người lao động"
+    ],
+    pairs: [
+      { prompt: "Cụm từ điền vào chỗ trống:", answer: "tư liệu lao động" }
+    ]
+  },
+  {
+    id: "7-7", lesson: 7, num: 7, type: "match",
+    question: "Điền từ thích hợp vào chỗ trống:\n“Lực lượng sản xuất vận động, phát triển không ngừng sẽ mâu thuẫn với tính _______ tương đối của quan hệ sản xuất.”",
+    pool: [
+      "đứng im",
+      "vận động",
+      "biến đổi",
+      "cách mạng"
+    ],
+    pairs: [
+      { prompt: "Từ điền vào chỗ trống:", answer: "đứng im" }
+    ]
+  },
+  {
+    id: "7-8", lesson: 7, num: 8, type: "single",
+    question: "Trong nền sản xuất hàng hóa, khuynh hướng của quá trình sản xuất là không ngừng biến đổi phát triển. Dựa vào kiến thức về chủ nghĩa duy vật lịch sử, em hãy cho biết sự biến đổi đó bắt đầu từ:",
+    options: [
+      "Sự phát triển của khoa học kỹ thuật",
+      "Sự biến đổi, phát triển của lực lượng sản xuất",
+      "Sự biến đổi, phát triển của cách thức sản xuất",
+      "Sự biến đổi, phát triển của kỹ thuật sản xuất"
+    ],
+    answer: 1
+  },
+  {
+    id: "7-9", lesson: 7, num: 9, type: "multi", selectCount: 2,
+    question: "Theo quan điểm duy vật lịch sử, khái niệm kiến trúc thượng tầng là khái niệm dùng để chỉ: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Toàn bộ thiết chế chính trị – xã hội tương ứng",
+      "Toàn bộ hệ thống kết cấu các hình thái ý thức xã hội",
+      "Toàn bộ thiết chế chính trị của xã hội",
+      "Toàn bộ thiết chế chính trị và pháp luật của xã hội"
+    ],
+    answers: [0, 1]
+  },
+  {
+    id: "7-10", lesson: 7, num: 10, type: "match",
+    question: "Điền vào chỗ trống: Chủ nghĩa duy vật lịch sử khẳng định rằng:\n“Cơ sở hạ tầng là toàn bộ những ______ hợp thành cơ cấu kinh tế của xã hội trong một giai đoạn lịch sử nhất định”.",
+    pool: [
+      "quan hệ sản xuất",
+      "lực lượng sản xuất",
+      "thiết chế chính trị",
+      "tư liệu sản xuất"
+    ],
+    pairs: [
+      { prompt: "Cụm từ điền vào chỗ trống:", answer: "quan hệ sản xuất" }
+    ]
+  },
+  {
+    id: "7-11", lesson: 7, num: 11, type: "single",
+    question: "Khi cơ sở hạ tầng thay đổi, kiến trúc thượng tầng cũng sẽ thay đổi theo. Yếu tố nào của kiến trúc thượng tầng thay đổi nhanh nhất:",
+    options: [
+      "Triết học",
+      "Văn hóa, nghệ thuật",
+      "Tôn giáo, đạo đức",
+      "Nhà nước"
+    ],
+    answer: 3
+  },
+  {
+    id: "7-12", lesson: 7, num: 12, type: "single",
+    question: "Theo quan điểm duy vật lịch sử, quan hệ cơ bản nhất, quyết định mọi quan hệ khác của xã hội là:",
+    options: [
+      "Quan hệ tôn giáo",
+      "Quan hệ kinh tế",
+      "Quan hệ quyền lực nhà nước",
+      "Quan hệ văn hóa"
+    ],
+    answer: 1
+  },
+  {
+    id: "7-13", lesson: 7, num: 13, type: "single",
+    question: "Sự tác động của kiến trúc thượng tầng đối với cơ sở hạ tầng là sự tác động:",
+    options: [
+      "Tiêu cực là cơ bản còn đôi khi theo chiều hướng tích cực",
+      "Luôn luôn diễn ra theo chiều hướng tích cực",
+      "Luôn luôn diễn ra theo chiều hướng tiêu cực",
+      "Có thể diễn ra theo chiều hướng tích cực hoặc tiêu cực"
+    ],
+    answer: 3
+  },
+  {
+    id: "7-14", lesson: 7, num: 14, type: "multi", selectCount: 2,
+    question: "Khi cơ sở hạ tầng thay đổi, kiến trúc thượng tầng cũng sẽ thay đổi theo. Yếu tố nào của kiến trúc thượng tầng thay đổi chậm hơn: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Văn hóa, nghệ thuật",
+      "Đạo đức",
+      "Nhà nước",
+      "Tôn giáo"
+    ],
+    answers: [1, 3]
+  },
+  {
+    id: "7-15", lesson: 7, num: 15, type: "multi", selectCount: 2,
+    question: "Vai trò của kiến trúc thượng tầng đối với sự phát triển của cơ sở hạ tầng là gì? (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Kiến trúc thượng tầng định hướng, tổ chức, xây dựng chế độ kinh tế của kiến trúc thượng tầng",
+      "Kiến trúc thượng tầng sản sinh ra cơ sở hạ tầng mới",
+      "Kiến trúc thượng tầng đảm bảo sự thống trị về kinh tế của các giai cấp trong xã hội",
+      "Kiến trúc thượng tầng ngăn chặn cơ sở hạ tầng mới, đấu tranh xóa bỏ tàn dư cơ sở hạ tầng cũ"
+    ],
+    answers: [0, 3]
+  },
+  {
+    id: "7-16", lesson: 7, num: 16, type: "multi", selectCount: 2,
+    question: "Dựa vào kiến thức đã học về mối quan hệ biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng, hãy cho biết khẳng định nào chưa chính xác trong các khẳng định sau: (Chọn 2 đáp án trả lời)",
+    options: [
+      "Cơ sở hạ tầng thay đổi kéo theo sự thay đổi của kiến trúc thượng tầng.",
+      "Kiến trúc thượng tầng không có sự ảnh hưởng đến sự phát triển của cơ sở hạ tầng.",
+      "Khi cơ sở hạ tầng thay đổi, ngay lập tức mọi bộ phận của kiến trúc thượng tầng thay đổi theo.",
+      "Kiến trúc thượng tầng có tính độc lập tương đối so với cơ sở hạ tầng."
+    ],
+    answers: [1, 2]
+  },
+  {
+    id: "7-17", lesson: 7, num: 17, type: "multi", selectCount: 3,
+    question: "Những phạm trù nào sau đây thuộc về khái niệm lực lượng sản xuất? (Chọn 3 đáp án trả lời đúng)",
+    options: [
+      "Phương tiện lao động",
+      "Tư liệu sản xuất",
+      "Phương thức sản xuất",
+      "Người lao động"
+    ],
+    answers: [0, 1, 3]
+  },
+  {
+    id: "7-18", lesson: 7, num: 18, type: "single",
+    question: "Mối quan hệ giữa lực lượng sản xuất và quan hệ sản xuất là mối quan hệ:",
+    options: [
+      "Luôn luôn đối lập loại trừ nhau",
+      "Thống nhất và đấu tranh của các mặt đối lập",
+      "Luôn luôn thống nhất với nhau",
+      "Có lúc hoàn toàn đối lập nhau, có khi hoàn toàn thống nhất với nhau"
+    ],
+    answer: 1
+  },
+  {
+    id: "7-19", lesson: 7, num: 19, type: "single",
+    question: "Theo quan điểm duy vật lịch sử, nguồn gốc, động lực cơ bản nhất của mọi quá trình phát triển xã hội là:",
+    options: [
+      "Sự phát triển của khoa học và công nghệ",
+      "Sự phát triển của khoa học",
+      "Sự vận động của mâu thuẫn giữa lực lượng sản xuất và quan hệ sản xuất",
+      "Sự đấu tranh của các giai cấp trong xã hội"
+    ],
+    answer: 2
+  },
+  {
+    id: "7-20", lesson: 7, num: 20, type: "match",
+    question: "Phân loại các phạm trù thuộc về Cơ sở hạ tầng và Quan hệ sản xuất:",
+    pool: [
+      "Cơ sở hạ tầng",
+      "Quan hệ sản xuất"
+    ],
+    pairs: [
+      { prompt: "Quan hệ sản xuất mầm mống:", answer: "Cơ sở hạ tầng" },
+      { prompt: "Quan hệ sản xuất thống trị:", answer: "Cơ sở hạ tầng" },
+      { prompt: "Quan hệ sản xuất tàn dư:", answer: "Cơ sở hạ tầng" },
+      { prompt: "Quan hệ sở hữu tư liệu sản xuất:", answer: "Quan hệ sản xuất" },
+      { prompt: "Quan hệ tổ chức và quản lý sản xuất:", answer: "Quan hệ sản xuất" },
+      { prompt: "Quan hệ phân phối sản phẩm:", answer: "Quan hệ sản xuất" }
+    ]
+  },
+  {
+    id: "7-21", lesson: 7, num: 21, type: "single",
+    question: "Trong kiến trúc thượng tầng của xã hội có giai cấp, yếu tố cơ bản nhất, có tác động trực tiếp và mạnh mẽ nhất tới cơ sở hạ tầng của xã hội là yếu tố:",
+    options: [
+      "Tổ chức chính đảng",
+      "Tổ chức tôn giáo",
+      "Tổ chức nhà nước",
+      "Các tổ chức văn hóa – xã hội"
+    ],
+    answer: 2
+  },
+  {
+    id: "7-22", lesson: 7, num: 22, type: "single",
+    question: "Thực chất của quan hệ biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng:",
+    options: [
+      "Quan hệ giữa tồn tại xã hội với ý thức xã hội",
+      "Quan hệ giữa đời sống vật chất và đời sống tinh thần của xã hội",
+      "Quan hệ giữa vật chất và tinh thần",
+      "Quan hệ giữa kinh tế và chính trị"
+    ],
+    answer: 3
+  },
+  {
+    id: "7-23", lesson: 7, num: 23, type: "match",
+    question: "Điền vào chỗ trống:\n“Cơ sở kinh tế thay đổi thì toàn bộ cái ____ đồ sộ cũng bị đảo lộn ít nhiều nhanh chóng”.",
+    pool: [
+      "kiến trúc thượng tầng",
+      "quan hệ sản xuất",
+      "lực lượng sản xuất",
+      "ý thức xã hội"
+    ],
+    pairs: [
+      { prompt: "Cụm từ điền vào chỗ trống:", answer: "kiến trúc thượng tầng" }
+    ]
+  },
+  {
+    id: "7-24", lesson: 7, num: 24, type: "single",
+    question: "Cơ sở hạ tầng của Việt Nam trong thời kỳ quá độ đi lên xây dựng chủ nghĩa xã hội được xác định là:",
+    options: [
+      "Nền sản xuất được công nghiệp hóa, hiện đại hóa ở trình độ tiên tiến",
+      "Hệ thống điện - đường - trường - trạm hiện đại, rộng khắp cả nước",
+      "Nền kinh tế hàng hóa nhiều thành phần theo định hướng xã hội chủ nghĩa",
+      "Nền kinh tế thị trường"
+    ],
+    answer: 2
+  },
+  {
+    id: "7-25", lesson: 7, num: 25, type: "match",
+    question: "Điền vào chỗ trống:\n“Sự phát triển của chính trị, pháp luật, triết học, tôn giáo, văn học, nghệ thuật, v.v. đều dựa trên cơ sở ______. Nhưng tất cả chúng cũng có ảnh hưởng lẫn nhau và ảnh hưởng đến cơ sở kinh tế”.",
+    pool: [
+      "sự phát triển kinh tế",
+      "ý thức chính trị",
+      "sự phát triển văn hóa",
+      "quan hệ pháp luật"
+    ],
+    pairs: [
+      { prompt: "Cụm từ điền vào chỗ trống:", answer: "sự phát triển kinh tế" }
+    ]
+  },
+  {
+    id: "7-26", lesson: 7, num: 26, type: "single",
+    question: "Khái niệm quan hệ sản xuất dùng để chỉ:",
+    options: [
+      "Mối quan hệ kinh tế trong quá trình sản xuất và tái sản xuất của xã hội",
+      "Mối quan hệ giữa con người với con người trong quá trình lao động",
+      "Mối quan hệ giữa con người và giới tự nhiên",
+      "Mối quan hệ giữa con người và con người"
+    ],
+    answer: 0
+  },
+  {
+    id: "7-27", lesson: 7, num: 27, type: "single",
+    question: "Yếu tố cách mạng nhất trong lực lượng sản xuất?",
+    options: [
+      "Công cụ lao động",
+      "Quan hệ sở hữu tư liệu sản xuất",
+      "Phương tiện lao động",
+      "Người lao động"
+    ],
+    answer: 0
+  },
+  {
+    id: "7-28", lesson: 7, num: 28, type: "single",
+    question: "Các quan hệ sản xuất của cơ sở hạ tầng hình thành nên:",
+    options: [
+      "Quan điểm văn hóa, nghệ thuật",
+      "Quan điểm chính trị",
+      "Cơ cấu kinh tế",
+      "Ý thức đạo đức"
+    ],
+    answer: 2
+  },
+  {
+    id: "7-29", lesson: 7, num: 29, type: "single",
+    question: "Theo quan điểm của chủ nghĩa duy vật lịch sử, quan hệ cơ bản nhất trong hệ thống quan hệ sản xuất là mối quan hệ giữa người với người về:",
+    options: [
+      "Sở hữu về công cụ lao động",
+      "Sở hữu",
+      "Sở hữu về tư liệu sản xuất",
+      "Sở hữu về trí tuệ"
+    ],
+    answer: 2
+  },
+  {
+    id: "7-30", lesson: 7, num: 30, type: "multi", selectCount: 2,
+    question: "Sau khi nghiên cứu nội dung quy luật quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất, để phát triển nền kinh tế Việt Nam cần: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Phải bắt đầu từ phát triển quan hệ sản xuất, trước hết là xác lập quan hệ sở hữu về tư liệu sản xuất, sau đó phát triển lực lượng sản xuất phù hợp.",
+      "Phải bắt đầu từ phát triển quan hệ sản xuất, trước hết là xác lập quan hệ tổ chức quản lý sản xuất, sau đó phát triển lực lượng sản xuất phù hợp.",
+      "Phải bắt đầu từ phát triển lực lượng sản xuất, trước hết là phát triển nguồn lực người lao động.",
+      "Phải bắt đầu từ phát triển lực lượng sản xuất, đặc biệt chú trọng phát triển công cụ lao động."
+    ],
+    answers: [2, 3]
+  },
+
+  // ==================== BÀI 8 (30 CÂU) ====================
+  {
+    id: "8-1", lesson: 8, num: 1, type: "single",
+    question: "Cách viết nào sau đây là đúng:",
+    options: [
+      "Hình thái kinh tế của xã hội",
+      "Hình thái xã hội",
+      "Hình thái kinh tế — xã hội",
+      "Hình thái kinh tế, xã hội"
+    ],
+    answer: 2
+  },
+  {
+    id: "8-2", lesson: 8, num: 2, type: "match",
+    question: "Điền đáp án đúng vào chỗ trống:\n\"Hình thái kinh tế - xã hội là một phạm trù của chủ nghĩa duy vật lịch sử dùng để chỉ xã hội ở từng giai đoạn lịch sử nhất định, với một kiểu ____ đặc trưng cho xã hội đó, phù hợp với một trình độ nhất định của lực lượng sản xuất, và với một kiểu kiến trúc thượng tầng tương ứng được xây dựng trên những quan hệ sản xuất đó\".",
+    pool: [
+      "Quan hệ sản xuất",
+      "Lực lượng sản xuất",
+      "Phương thức sản xuất",
+      "Tồn tại xã hội"
+    ],
+    pairs: [
+      { prompt: "Cụm từ điền vào chỗ trống:", answer: "Quan hệ sản xuất" }
+    ]
+  },
+  {
+    id: "8-3", lesson: 8, num: 3, type: "multi", selectCount: 2,
+    question: "Khái niệm ý thức xã hội dùng để chỉ: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Được nảy sinh từ tồn tại xã hội và phản ánh tồn tại xã hội trong những giai đoạn nhất định",
+      "Phương diện sinh hoạt vật chất của xã hội",
+      "Những đặc trưng về tâm lý, tính cách của một cộng đồng dân tộc",
+      "Phương diện sinh hoạt tinh thần của đời sống xã hội"
+    ],
+    answers: [0, 3]
+  },
+  {
+    id: "8-4", lesson: 8, num: 4, type: "multi", selectCount: 2,
+    question: "Các yếu tố cấu thành tồn tại xã hội bao gồm: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Phương thức sản xuất",
+      "Điều kiện tự nhiên - hoàn cảnh địa lý",
+      "Lực lượng sản xuất",
+      "Kiến trúc thượng tầng"
+    ],
+    answers: [0, 1],
+    note: "Tồn tại xã hội gồm 3 yếu tố cơ bản: Phương thức sản xuất vật chất, Điều kiện tự nhiên - hoàn cảnh địa lý, và Dân số & mật độ dân số."
+  },
+  {
+    id: "8-5", lesson: 8, num: 5, type: "single",
+    question: "Theo quan điểm duy vật lịch sử, yếu tố cơ bản nhất tạo thành điều kiện sinh hoạt vật chất của xã hội là các yếu tố thuộc về:",
+    options: [
+      "Phương thức sản xuất ra của cải vật chất",
+      "Không có yếu tố nào là cơ bản nhất mà tùy thuộc các điều kiện lịch sử cụ thể khác nhau",
+      "Điều kiện dân cư",
+      "Điều kiện tự nhiên"
+    ],
+    answer: 0
+  },
+  {
+    id: "8-6", lesson: 8, num: 6, type: "single",
+    question: "Mác dự báo tri thức trở thành lực lượng sản xuất trực tiếp hiện nay đang được thực tiễn của cuộc cách mạng chuyển đổi số, thời đại trí tuệ nhân tạo xác nhận tính đúng đắn. Điều này thể hiện:",
+    options: [
+      "Ý thức xã hội thường lạc hậu hơn tồn tại xã hội",
+      "Ý thức xã hội có tính kế thừa tồn tại xã hội",
+      "Ý thức xã hội có thể vượt trước tồn tại xã hội",
+      "Ý thức xã hội tác động trở lại tồn tại xã hội"
+    ],
+    answer: 2
+  },
+  {
+    id: "8-7", lesson: 8, num: 7, type: "multi", selectCount: 2,
+    question: "Các tính chất nào sau đây biểu hiện tính độc lập tương đối của ý thức xã hội: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Tính lệ thuộc",
+      "Tính lạc hậu",
+      "Tính tích cực sáng tạo",
+      "Tính kế thừa"
+    ],
+    answers: [1, 3]
+  },
+  {
+    id: "8-8", lesson: 8, num: 8, type: "multi", selectCount: 2,
+    question: "Theo quan điểm triết học của Mác - Lênin, lựa chọn phương án đúng về đặc điểm hệ tư tưởng: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Hệ tư tưởng là hệ thống những quan điểm, hệ thống hóa, khái quát hóa các kinh nghiệm xã hội để hình thành nên những quan điểm, những tư tưởng về chính trị, pháp luật, triết học, đạo đức",
+      "Tất cả hệ tư tưởng đều là hệ tư tưởng khoa học",
+      "Hệ tư tưởng không ảnh hưởng đến sự phát triển của khoa học. Hệ tư tưởng ra đời trực tiếp từ tâm lý xã hội, là sự cô đọng của tâm lý xã hội",
+      "Hệ tư tưởng là giai đoạn phát triển cao hơn của ý thức xã hội, là sự nhận thức lý luận về tồn tại xã hội"
+    ],
+    answers: [0, 3]
+  },
+  {
+    id: "8-9", lesson: 8, num: 9, type: "single",
+    question: "Ý thức xã hội gồm các hình thái ý thức xã hội cơ bản nào sau đây?",
+    options: [
+      "Ý thức chính trị, ý thức pháp quyền, ý thức đạo đức, ý thức thẩm mỹ, ý thức tôn giáo, ý thức khoa học, ý thức triết học.",
+      "Ý thức chính trị, ý thức pháp quyền, ý thức văn hóa, ý thức môi trường, ý thức tôn giáo, ý thức khoa học, ý thức triết học.",
+      "Ý thức chính trị, ý thức pháp quyền, ý thức đạo đức, ý thức dân tộc, ý thức tôn giáo, ý thức khoa học, ý thức triết học.",
+      "Ý thức chính trị, ý thức pháp quyền, ý thức đạo đức, ý thức văn hóa, ý thức tôn giáo, ý thức khoa học, ý thức triết học."
+    ],
+    answer: 0
+  },
+  {
+    id: "8-10", lesson: 8, num: 10, type: "single",
+    question: "Đâu là nhận định SAI về ý thức xã hội?",
+    options: [
+      "Ý thức xã hội có thể vượt trước tồn tại xã hội.",
+      "Ý thức xã hội có tính độc lập tương đối đối với tồn tại xã hội.",
+      "Ý thức xã hội luôn lạc hậu hơn tồn tại xã hội.",
+      "Ý thức xã hội có thể tác động trở lại tồn tại xã hội."
+    ],
+    answer: 2,
+    note: "Ý thức xã hội 'thường' lạc hậu hơn tồn tại xã hội, không phải 'luôn' lạc hậu (vì có những tư tưởng khoa học tiên tiến có thể vượt trước)."
+  },
+  {
+    id: "8-11", lesson: 8, num: 11, type: "multi", selectCount: 3,
+    question: "Nguồn gốc kinh tế của sự vận động và phát triển của hình thái kinh tế - xã hội? Chọn phán đoán sai: (Chọn 3 đáp án sai nhất)",
+    options: [
+      "Sự tăng lên không ngừng của năng suất lao động",
+      "Mâu thuẫn giai cấp trong xã hội có giai cấp",
+      "Mâu thuẫn giữa lực lượng sản xuất với quan hệ sản xuất",
+      "Ý muốn của các vĩ nhân, lãnh tụ"
+    ],
+    answers: [0, 1, 3],
+    note: "Nguồn gốc sâu xa/kinh tế của sự vận động và phát triển của các hình thái kinh tế - xã hội chính là mâu thuẫn giữa lực lượng sản xuất với quan hệ sản xuất; 3 phương án còn lại không phải nguồn gốc kinh tế trực tiếp."
+  },
+  {
+    id: "8-12", lesson: 8, num: 12, type: "single",
+    question: "Nhân tố quyết định xu hướng phát triển của các hình thái kinh tế - xã hội là:",
+    options: [
+      "Ý thức của giai cấp nắm quyền lực nhà nước",
+      "Điều kiện khách quan và chủ quan của mỗi xã hội",
+      "Quy luật khách quan",
+      "Ý chí của nhân dân"
+    ],
+    answer: 2
+  },
+  {
+    id: "8-13", lesson: 8, num: 13, type: "match",
+    question: "Điền đáp án đúng vào chỗ trống để hoàn thiện khẳng định sau của C.Mác:\n“Sự phát triển của các hình thái kinh tế - xã hội là một quá trình ______”.",
+    pool: [
+      "Lịch sử tất yếu theo quy luật",
+      "Lịch sử đi lên",
+      "Lịch sử của các nước châu Âu",
+      "Lịch sử của các dân tộc",
+      "Lịch sử khách quan",
+      "Lịch sử - tự nhiên"
+    ],
+    pairs: [
+      { prompt: "Cụm từ chuẩn xác của C.Mác:", answer: "Lịch sử - tự nhiên" }
+    ]
+  },
+  {
+    id: "8-14", lesson: 8, num: 14, type: "multi", selectCount: 2,
+    question: "Lựa chọn 2 đáp án để hoàn thiện định nghĩa về kiến trúc thượng tầng là? (Chọn 2 phương án đúng nhất)",
+    options: [
+      "Hệ tư tưởng của giai cấp thống trị",
+      "Toàn bộ những thiết chế xã hội tương ứng",
+      "Toàn bộ những quan điểm chính trị, pháp quyền, đạo đức, triết học, tôn giáo",
+      "Toàn bộ những quan điểm của xã hội"
+    ],
+    answers: [1, 2]
+  },
+  {
+    id: "8-15", lesson: 8, num: 15, type: "single",
+    question: "Sau khi học xong lý thuyết về hình thái kinh tế – xã hội do C. Mác đề xướng, em hãy cho biết lý thuyết hình thái kinh tế - xã hội đã khắc phục được những hạn chế cơ bản nào trong các quan niệm về xã hội đã từng có trước đây?",
+    options: [
+      "Quan niệm duy tâm và tôn giáo",
+      "Quan niệm trừu tượng, duy vật tầm thường và phi lịch sử",
+      "Quan niệm duy tâm khách quan và tôn giáo, huyền thoại",
+      "Quan niệm siêu hình và duy tâm, tôn giáo"
+    ],
+    answer: 1
+  },
+  {
+    id: "8-16", lesson: 8, num: 16, type: "multi", selectCount: 2,
+    question: "Đặc điểm của ý thức xã hội thông thường: (Chọn 2 đáp án đúng)",
+    options: [
+      "Phản ánh trực tiếp đời sống hàng ngày",
+      "Có tính chỉnh thể, hệ thống",
+      "Rất phong phú sinh động",
+      "Phản ánh gián tiếp hiện thực và rất phong phú sinh động"
+    ],
+    answers: [0, 2]
+  },
+  {
+    id: "8-17", lesson: 8, num: 17, type: "multi", selectCount: 2,
+    question: "Thực chất của việc bỏ qua giai đoạn phát triển tư bản chủ nghĩa ở nước ta là gì? (Chọn 2 phương án đúng nhất)",
+    options: [
+      "Bỏ qua các giai đoạn phát triển tuần tự như các nước tư bản chủ nghĩa Tây Âu",
+      "Bỏ qua lực lượng sản xuất, quan hệ sản xuất và kiến trúc thượng tầng tư bản chủ nghĩa",
+      "Bỏ qua sự thống trị của cơ sở hạ tầng và kiến trúc thượng tầng tư bản chủ nghĩa",
+      "Bỏ qua toàn bộ hệ thống kinh tế tư bản chủ nghĩa"
+    ],
+    answers: [0, 2]
+  },
+  {
+    id: "8-18", lesson: 8, num: 18, type: "multi", selectCount: 2,
+    question: "Tại sao tư tưởng \"trọng nam khinh nữ\" vẫn tồn tại trong thời kỳ quá độ? (Chọn 2 đáp án đúng)",
+    options: [
+      "Do sự tác động lẫn nhau của các hình thái ý thức xã hội",
+      "Do sức mạnh của thói quen, tập quán, truyền thống",
+      "Do điều kiện tồn tại xã hội phát triển quá nhanh",
+      "Do tính bảo thủ của hình thái ý thức đạo đức"
+    ],
+    answers: [1, 3]
+  },
+  {
+    id: "8-19", lesson: 8, num: 19, type: "single",
+    question: "Mối quan hệ giữa ý thức xã hội và ý thức cá nhân là biểu thị của mối quan hệ:",
+    options: [
+      "Nội dung và hình thức",
+      "Bản chất và hiện tượng",
+      "Cái chung và cái riêng",
+      "Cái chung và cái đơn nhất"
+    ],
+    answer: 2
+  },
+  {
+    id: "8-20", lesson: 8, num: 20, type: "single",
+    question: "Quá trình \"lịch sử – tự nhiên\" của sự phát triển các hình thái kinh tế – xã hội là quá trình phát triển theo:",
+    options: [
+      "Ý niệm tuyệt đối",
+      "Ý muốn chủ quan của con người",
+      "Quy luật tự nhiên",
+      "Quy luật khách quan của xã hội"
+    ],
+    answer: 3
+  },
+  {
+    id: "8-21", lesson: 8, num: 21, type: "match",
+    question: "Điền đáp án đúng vào chỗ trống trong câu sau:\n“Quá trình lịch sử - tự nhiên của sự phát triển xã hội chẳng những diễn ra bằng con đường _____ mà còn bao hàm cả sự bỏ qua trong những điều kiện lịch sử nhất định, hoặc một vài hình thái kinh tế - xã hội nhất định”.",
+    pool: [
+      "Phát triển từ từ",
+      "Phát triển nhảy vọt",
+      "Phát triển",
+      "Phát triển tuần tự",
+      "Phát triển rút ngắn"
+    ],
+    pairs: [
+      { prompt: "Cụm từ điền vào chỗ trống:", answer: "Phát triển tuần tự" }
+    ]
+  },
+  {
+    id: "8-22", lesson: 8, num: 22, type: "multi", selectCount: 2,
+    question: "Theo quan điểm của chủ nghĩa duy vật lịch sử, nguyên nhân tính lạc hậu của ý thức xã hội? (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Do ý thức xã hội có tính kế thừa",
+      "Do ý thức xã hội không phản ánh kịp sự phát triển của cuộc sống",
+      "Do ý thức xã hội phản ánh trực tiếp tồn tại xã hội",
+      "Do ý thức của tâm lý xã hội"
+    ],
+    answers: [0, 1]
+  },
+  {
+    id: "8-23", lesson: 8, num: 23, type: "single",
+    question: "Lựa chọn phương án đúng theo quan điểm triết học Mác - Lênin về đặc điểm tâm lý xã hội:",
+    options: [
+      "Tâm lý xã hội là sự phản ánh gián tiếp có tính tự phát thường ghi lại những mặt bề ngoài tồn tại xã hội.",
+      "Tâm lý xã hội mang tính phong phú và phức tạp, nhưng không tuân theo các quy luật tâm lý.",
+      "Tâm lý xã hội không có vai trò quan trọng trong ý thức xã hội.",
+      "Tâm lý xã hội là sự phản ánh một cách trực tiếp và tự phát những điều kiện sinh hoạt hàng ngày của con người, nên nó chỉ ghi lại những gì dễ thấy, những gì nằm trên bề mặt của tồn tại xã hội"
+    ],
+    answer: 3
+  },
+  {
+    id: "8-24", lesson: 8, num: 24, type: "single",
+    question: "Trong các hình thái ý thức xã hội sau, hình thái ý thức xã hội nào tác động đến kinh tế một cách trực tiếp:",
+    options: [
+      "Ý thức đạo đức",
+      "Ý thức pháp quyền",
+      "Ý thức chính trị",
+      "Ý thức thẩm mỹ"
+    ],
+    answer: 2
+  },
+  {
+    id: "8-25", lesson: 8, num: 25, type: "single",
+    question: "Lý luận hình thái kinh tế - xã hội là cơ sở khoa học để:",
+    options: [
+      "Giải thích đầy đủ mọi hiện tượng xã hội.",
+      "Xác lập phương pháp luận khoa học chung nhất để giải thích các hiện tượng xã hội.",
+      "Xác lập phương pháp luận chung ở tầm \"duy nhất khoa học\" cho mọi quá trình nghiên cứu.",
+      "Giải thích chính xác và đầy đủ mọi hiện tượng xã hội"
+    ],
+    answer: 1
+  },
+  {
+    id: "8-26", lesson: 8, num: 26, type: "multi", selectCount: 2,
+    question: "Mỗi hình thái kinh tế - xã hội đều được cấu thành từ các nhân tố: (Chọn 2 phương án trả lời đúng)",
+    options: [
+      "Lực lượng sản xuất",
+      "Phương thức sản xuất",
+      "Quan hệ kinh tế",
+      "Kiến trúc thượng tầng"
+    ],
+    answers: [1, 3],
+    note: "Cấu trúc hình thái kinh tế - xã hội gồm 3 yếu tố cơ bản: Lực lượng sản xuất, Quan hệ sản xuất (tạo thành Phương thức sản xuất/Cơ sở hạ tầng) và Kiến trúc thượng tầng."
+  },
+  {
+    id: "8-27", lesson: 8, num: 27, type: "single",
+    question: "Theo C.Mác, về đại thể, quá trình phát triển tuần tự của xã hội loài người đã lần lượt trải qua các phương thức sản xuất:",
+    options: [
+      "Nguyên thủy, Á châu, cổ đại, phong kiến và tư sản hiện đại",
+      "Á châu, cổ đại, phong kiến và tư sản hiện đại",
+      "Nô lệ, phong kiến, tư sản và xã hội chủ nghĩa",
+      "Cộng sản nguyên thủy, chiếm hữu nô lệ, phong kiến, tư sản chủ nghĩa và cộng sản chủ nghĩa"
+    ],
+    answer: 0,
+    note: "Trong Lời tựa tác phẩm 'Góp phần phê phán khoa kinh tế chính trị' (1859), C.Mác viết: 'Về đại thể, có thể coi các phương thức sản xuất Á châu, cổ đại, phong kiến và tư sản hiện đại là những thời đại tiến triển dần dần của hình thái kinh tế - xã hội' (kế tiếp xã hội nguyên thủy)."
+  },
+  {
+    id: "8-28", lesson: 8, num: 28, type: "multi", selectCount: 2,
+    question: "Muốn nhận thức và cải tạo xã hội cũ, xây dựng xã hội mới phải tác động vào những yếu tố nào? (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Quan hệ xã hội",
+      "Tồn tại xã hội",
+      "Kiến trúc thượng tầng",
+      "Phương thức sản xuất"
+    ],
+    answers: [2, 3],
+    note: "Phải tác động đồng bộ vào cả 3 yếu tố của hình thái kinh tế - xã hội, trong đó cốt lõi là Phương thức sản xuất (LLSX + QHSX) và Kiến trúc thượng tầng."
+  },
+  {
+    id: "8-29", lesson: 8, num: 29, type: "multi", selectCount: 2,
+    question: "Lựa chọn phương án SAI về vai trò của tồn tại xã hội trong quan hệ biện chứng với ý thức xã hội theo quan điểm của chủ nghĩa Mác - Lênin: (Chọn 2 phương án trả lời SAI)",
+    options: [
+      "Tồn tại xã hội có vai trò quyết định đối với các hình thái ý thức xã hội một cách đơn giản, trực tiếp, không qua các khâu trung gian.",
+      "Ý thức xã hội không phụ thuộc một cách thụ động vào tồn tại xã hội.",
+      "Tồn tại xã hội quyết định ý thức xã hội.",
+      "Khi tồn tại xã hội đã thay đổi thì toàn bộ các yếu tố cấu thành ý thức xã hội biến đổi ngay lập tức."
+    ],
+    answers: [0, 3]
+  },
+  {
+    id: "8-30", lesson: 8, num: 30, type: "multi", selectCount: 2,
+    question: "C. Mác viết: \"Tôi coi sự phát triển của những hình thái kinh tế — xã hội là một quá trình lịch sử — tự nhiên\", theo nghĩa: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Sự phát triển của các hình thái kinh tế — xã hội ngoài tuân theo ý chí của lãnh tụ",
+      "Sự phát triển của các hình thái kinh tế — xã hội tuân theo các quy luật chung",
+      "Sự phát triển của các hình thái kinh tế — xã hội tuân theo quy luật khách quan của xã hội",
+      "Sự phát triển của các hình thái kinh tế — xã hội cũng giống như sự phát triển của tự nhiên không phụ thuộc vào ý muốn chủ quan của con người"
+    ],
+    answers: [2, 3]
+  },
+
+  // ==================== BÀI 9 (30 CÂU) ====================
+  {
+    id: "9-1", lesson: 9, num: 1, type: "single",
+    question: "Sự phân chia giai cấp trong xã hội bắt đầu từ hình thái kinh tế – xã hội nào?",
+    options: [
+      "Cộng sản nguyên thủy",
+      "Tư bản chủ nghĩa",
+      "Chiếm hữu nô lệ",
+      "Phong kiến"
+    ],
+    answer: 2
+  },
+  {
+    id: "9-2", lesson: 9, num: 2, type: "multi", selectCount: 2,
+    question: "Kết cấu giai cấp trong xã hội có giai cấp thường gồm: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Tầng lớp trung gian",
+      "Các giai cấp cơ bản và các giai cấp không cơ bản",
+      "Các giai cấp đối kháng",
+      "Giai cấp thống trị và giai cấp bị trị"
+    ],
+    answers: [0, 1]
+  },
+  {
+    id: "9-3", lesson: 9, num: 3, type: "multi", selectCount: 2,
+    question: "Dân tộc hiểu theo nghĩa hẹp, bao gồm: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Tất cả các dân tộc thiểu số",
+      "Tộc người",
+      "Cộng đồng xã hội",
+      "Toàn bộ nhân dân một nước"
+    ],
+    answers: [1, 2],
+    note: "Theo nghĩa hẹp, dân tộc dùng để chỉ các tộc người (ethnos) - những cộng đồng xã hội cụ thể (như dân tộc Kinh, Tày, Thái, Mường...)."
+  },
+  {
+    id: "9-4", lesson: 9, num: 4, type: "single",
+    question: "Dân tộc hiểu theo nghĩa là quốc gia – dân tộc, bao gồm:",
+    options: [
+      "Toàn bộ nhân dân một nước",
+      "Một số dân tộc",
+      "Một bộ phận nhân dân",
+      "Tất cả các dân tộc thiểu số"
+    ],
+    answer: 0
+  },
+  {
+    id: "9-5", lesson: 9, num: 5, type: "single",
+    question: "Sự phát triển của lịch sử xã hội, thứ tự sự phát triển các hình thức cộng đồng người là:",
+    options: [
+      "Thị tộc – Bộ lạc – Liên minh thị tộc – Bộ tộc – Dân tộc",
+      "Bộ tộc – Thị tộc – Bộ lạc – Dân tộc",
+      "Thị tộc – Bộ lạc – Bộ tộc – Dân tộc",
+      "Bộ lạc – Bộ tộc – Thị tộc – Dân tộc"
+    ],
+    answer: 2
+  },
+  {
+    id: "9-6", lesson: 9, num: 6, type: "match",
+    question: "Điền đáp án đúng vào ô trống:\nĐại hội XII khẳng định “Đoàn kết các dân tộc có vị trí ______ trong sự nghiệp cách mạng ở nước ta”.",
+    pool: [
+      "Chiến lược",
+      "Nhất thời",
+      "Quan trọng",
+      "Sách lược"
+    ],
+    pairs: [
+      { prompt: "Từ điền vào chỗ trống:", answer: "Chiến lược" }
+    ]
+  },
+  {
+    id: "9-7", lesson: 9, num: 7, type: "multi", selectCount: 2,
+    question: "Cuộc đấu tranh giai cấp ở Việt Nam hiện nay đang được diễn ra trong điều kiện mới với những thuận lợi rất cơ bản. Đó là: (Chọn 2 đáp án đúng)",
+    options: [
+      "Khối liên minh giai cấp công nhân – nông dân – trí thức dưới sự lãnh đạo của Đảng được củng cố vững chắc",
+      "Giai cấp nông dân Việt Nam đã và đang đóng vai trò quan trọng trong việc nâng cao chất lượng cuộc sống của toàn xã hội",
+      "Tầng lớp trí thức ngày càng phát triển đóng vai trò là lực lượng nòng cốt sáng tạo và truyền bá tri thức",
+      "Giai cấp công nhân Việt Nam trở thành giai cấp lãnh đạo"
+    ],
+    answers: [0, 3],
+    note: "Giáo trình Triết học Mác - Lênin nêu rõ hai thuận lợi cơ bản hàng đầu: Giai cấp công nhân Việt Nam trở thành giai cấp lãnh đạo sự nghiệp cách mạng và Khối liên minh công - nông - trí thức dưới sự lãnh đạo của Đảng được củng cố vững chắc."
+  },
+  {
+    id: "9-8", lesson: 9, num: 8, type: "single",
+    question: "Giai cấp thống trị về kinh tế trong xã hội trở thành giai cấp thống trị về chính trị, là nhờ:",
+    options: [
+      "Hệ tư tưởng",
+      "Nhà nước",
+      "Hệ thống luật pháp",
+      "Vị thế chính trị"
+    ],
+    answer: 1
+  },
+  {
+    id: "9-9", lesson: 9, num: 9, type: "single",
+    question: "Thực chất của lịch sử xã hội loài người là:",
+    options: [
+      "Lịch sử của sản xuất vật chất",
+      "Lịch sử của tôn giáo",
+      "Lịch sử của văn hóa",
+      "Lịch sử đấu tranh giai cấp"
+    ],
+    answer: 0
+  },
+  {
+    id: "9-10", lesson: 9, num: 10, type: "single",
+    question: "Vấn đề xét đến cùng chi phối sự vận động, phát triển của một giai cấp là:",
+    options: [
+      "Đường lối tổ chức",
+      "Hệ tư tưởng",
+      "Lợi ích cơ bản",
+      "Đường lối chính trị của giai cấp thống trị"
+    ],
+    answer: 2
+  },
+  {
+    id: "9-11", lesson: 9, num: 11, type: "single",
+    question: "Mâu thuẫn đối kháng giữa các giai cấp là do:",
+    options: [
+      "Sự khác nhau về tư tưởng, lối sống",
+      "Sự đối lập về lợi ích cơ bản – lợi ích kinh tế",
+      "Sự khác nhau giữa giàu và nghèo",
+      "Sự khác nhau về mức thu nhập"
+    ],
+    answer: 1
+  },
+  {
+    id: "9-12", lesson: 9, num: 12, type: "multi", selectCount: 2,
+    question: "Hình thức cộng đồng người bộ tộc tồn tại trong xã hội nào? (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Cộng sản nguyên thủy",
+      "Chiếm hữu nô lệ",
+      "Phong kiến",
+      "Tư bản chủ nghĩa"
+    ],
+    answers: [1, 2]
+  },
+  {
+    id: "9-13", lesson: 9, num: 13, type: "single",
+    question: "Xu hướng thứ nhất của sự phát triển dân tộc là:",
+    options: [
+      "Các dân tộc muốn tách ra để thành lập các quốc gia dân tộc độc lập",
+      "Các dân tộc muốn liên hiệp lại với nhau",
+      "Các dân tộc tự quyết định ranh giới lãnh thổ",
+      "Các dân tộc hợp thành quốc gia thống nhất"
+    ],
+    answer: 0
+  },
+  {
+    id: "9-14", lesson: 9, num: 14, type: "match",
+    question: "Phân loại đặc điểm hình thành và phát triển của dân tộc ở Việt Nam và các nước Châu Âu:",
+    pool: [
+      "Sự hình thành và phát triển của dân tộc ở Việt Nam",
+      "Sự hình thành và phát triển của dân tộc ở các nước Châu Âu"
+    ],
+    pairs: [
+      { prompt: "Gắn với quá trình đấu tranh chống ngoại xâm, bảo vệ nền văn hóa dân tộc:", answer: "Sự hình thành và phát triển của dân tộc ở Việt Nam" },
+      { prompt: "Gắn với việc cải tạo thiên nhiên, chống lại sức mạnh của thiên nhiên:", answer: "Sự hình thành và phát triển của dân tộc ở Việt Nam" },
+      { prompt: "Gắn liền với nhu cầu dựng nước và giữ nước:", answer: "Sự hình thành và phát triển của dân tộc ở Việt Nam" },
+      { prompt: "Gắn liền với phong trào đấu tranh chống chủ nghĩa đế quốc giải phóng dân tộc:", answer: "Sự hình thành và phát triển của dân tộc ở các nước Châu Âu" },
+      { prompt: "Gắn liền với cuộc cách mạng tư sản do giai cấp tư sản lãnh đạo:", answer: "Sự hình thành và phát triển của dân tộc ở các nước Châu Âu" },
+      { prompt: "Gắn với thời kỳ các dân tộc xã hội chủ nghĩa ra đời:", answer: "Sự hình thành và phát triển của dân tộc ở các nước Châu Âu" }
+    ]
+  },
+  {
+    id: "9-15", lesson: 9, num: 15, type: "single",
+    question: "Đặc điểm lớn nhất của quá trình phát triển dân tộc tại các nước Trung Quốc, Ấn Độ, Việt Nam, ... Chọn đáp án đúng:",
+    options: [
+      "Các dân tộc ở các nước này hình thành rất sớm, không gắn với sự ra đời của chủ nghĩa tư bản",
+      "Sự phát triển của các dân tộc gắn liền với nhu cầu phát triển kinh tế",
+      "Sự phát triển của các dân tộc gắn liền với cuộc cách mạng tư sản do giai cấp tư sản lãnh đạo",
+      "Sự phát triển của các dân tộc gắn liền với quá trình cải tạo tự nhiên"
+    ],
+    answer: 0
+  },
+  {
+    id: "9-16", lesson: 9, num: 16, type: "single",
+    question: "Trong 4 đặc trưng của giai cấp thì đặc trưng nào giữ vai trò chi phối các đặc trưng khác:",
+    options: [
+      "Khác nhau về quan hệ sở hữu tư liệu sản xuất xã hội",
+      "Khác nhau về vai trò trong tổ chức lao động xã hội",
+      "Tập đoàn này có thể chiếm đoạt lao động của tập đoàn khác",
+      "Khác nhau về địa vị trong hệ thống tổ chức xã hội"
+    ],
+    answer: 0
+  },
+  {
+    id: "9-17", lesson: 9, num: 17, type: "match",
+    question: "Điền đáp án đúng vào ô tương ứng:\n\"Giai cấp là những tập đoàn người mà tập đoàn này có thể ______ của tập đoàn khác, do chỗ các tập đoàn đó có địa vị khác nhau trong một chế độ kinh tế xã hội nhất định\".",
+    pool: [
+      "Sở hữu tư liệu lao động",
+      "Chiếm hữu vốn",
+      "Chiếm đoạt nguồn vốn",
+      "Chiếm đoạt vị trí",
+      "Chiếm đoạt lao động"
+    ],
+    pairs: [
+      { prompt: "Cụm từ điền vào chỗ trống:", answer: "Chiếm đoạt lao động" }
+    ]
+  },
+  {
+    id: "9-18", lesson: 9, num: 18, type: "multi", selectCount: 2,
+    question: "Em hãy chỉ ra tính đặc thù của quá trình hình thành và phát triển của dân tộc Việt Nam: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Dân tộc Việt Nam hình thành trong cuộc đấu tranh chống chủ nghĩa đế quốc xâm lược.",
+      "Các dân tộc Việt Nam liên kết với nhau để chống lại sức mạnh của giới tự nhiên, cải tạo giới tự nhiên phục vụ nhu cầu của cộng đồng.",
+      "Dân tộc Việt Nam được hình thành do sự đồng hóa các bộ tộc khác nhau thành một dân tộc thống nhất.",
+      "Dân tộc Việt Nam được hình thành gắn liền với nhu cầu dựng nước và giữ nước, với quá trình đấu tranh chống giặc ngoại xâm, bảo vệ nền văn hóa dân tộc."
+    ],
+    answers: [1, 3]
+  },
+  {
+    id: "9-19", lesson: 9, num: 19, type: "multi", selectCount: 2,
+    question: "Tìm các ý đúng về vai trò của đấu tranh giai cấp trong lịch sử nhân loại? (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Đấu tranh giai cấp là động lực sâu xa của sự phát triển xã hội.",
+      "Lật đổ ách thống trị của giai cấp không cơ bản trong xã hội.",
+      "Đấu tranh giai cấp thực hiện cải tạo chính bản thân các giai cấp cách mạng.",
+      "Đấu tranh giai cấp cải tạo xã hội, xóa bỏ các lực lượng xã hội phản động."
+    ],
+    answers: [2, 3],
+    note: "Đấu tranh giai cấp là động lực TRỰC TIẾP và quan trọng (còn mâu thuẫn LLSX - QHSX mới là động lực sâu xa); đồng thời cải tạo xã hội, xóa bỏ lực lượng phản động và cải tạo chính bản thân các giai cấp cách mạng."
+  },
+  {
+    id: "9-20", lesson: 9, num: 20, type: "match",
+    question: "Phân loại giai cấp và tầng lớp theo đúng vị trí xã hội:",
+    pool: [
+      "Nô lệ",
+      "Giới tu hành",
+      "Giai cấp công nhân",
+      "Giai cấp nông dân"
+    ],
+    pairs: [
+      { prompt: "Giai cấp không cơ bản của xã hội phong kiến:", answer: "Nô lệ" },
+      { prompt: "Tầng lớp trung gian:", answer: "Giới tu hành" },
+      { prompt: "Giai cấp cơ bản của xã hội tư bản:", answer: "Giai cấp công nhân" },
+      { prompt: "Giai cấp cơ bản của xã hội phong kiến:", answer: "Giai cấp nông dân" }
+    ]
+  },
+  {
+    id: "9-21", lesson: 9, num: 21, type: "multi", selectCount: 2,
+    question: "Tìm các khẳng định đúng về các đặc trưng của dân tộc: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Dân tộc là một cộng đồng thống nhất về chính trị",
+      "Dân tộc là một cộng đồng người có một nhà nước và pháp luật thống nhất",
+      "Dân tộc là một cộng đồng bền vững về chính trị",
+      "Dân tộc là một cộng đồng người ổn định trên một lãnh thổ thống nhất"
+    ],
+    answers: [1, 3]
+  },
+  {
+    id: "9-22", lesson: 9, num: 22, type: "match",
+    question: "Ghép các hình thức cộng đồng người khớp với các phát biểu từ 1-4 dưới đây:",
+    pool: [
+      "Bộ tộc",
+      "Dân tộc",
+      "Thị tộc",
+      "Bộ lạc"
+    ],
+    pairs: [
+      { prompt: "1) Là hình thức cộng đồng người hình thành khi xã hội có sự phân chia thành giai cấp, hình thành cùng với chế độ chiếm hữu nô lệ:", answer: "Bộ tộc" },
+      { prompt: "2) Là một cộng đồng người ổn định trên một lãnh thổ thống nhất:", answer: "Dân tộc" },
+      { prompt: "3) Các thành viên trong cộng đồng đều tiến hành lao động chung, đều bình đẳng về quyền lợi và nghĩa vụ:", answer: "Thị tộc" },
+      { prompt: "4) Bao gồm những thị tộc có quan hệ cùng huyết thống hoặc các thị tộc có quan hệ hôn nhân liên kết với nhau:", answer: "Bộ lạc" }
+    ]
+  },
+  {
+    id: "9-23", lesson: 9, num: 23, type: "match",
+    question: "Điền đáp án vào ô tương ứng để hoàn thiện định nghĩa về giai cấp của V.I. Lênin:\n“Người ta gọi giai cấp, những tập đoàn to lớn, khác nhau về địa vị của họ trong một hệ thống sản xuất xã hội nhất định trong lịch sử, về quan hệ của họ đối với những ______ (thường thì những quan hệ này được pháp luật quy định và thừa nhận), về vai trò của họ trong tổ chức lao động xã hội, và do đó khác nhau về cách thức hưởng thụ phần của cải xã hội ít hay nhiều mà họ được hưởng”.",
+    pool: [
+      "Kiến trúc thượng tầng",
+      "Quan hệ sản xuất",
+      "Cơ sở hạ tầng",
+      "Tư liệu sản xuất",
+      "Lực lượng sản xuất"
+    ],
+    pairs: [
+      { prompt: "Cụm từ điền vào chỗ trống:", answer: "Tư liệu sản xuất" }
+    ]
+  },
+  {
+    id: "9-24", lesson: 9, num: 24, type: "single",
+    question: "Đây là hình thức cộng đồng người hình thành khi xã hội có sự phân chia giai cấp:",
+    options: [
+      "Thị tộc",
+      "Bộ lạc",
+      "Bộ tộc",
+      "Dân tộc"
+    ],
+    answer: 2
+  },
+  {
+    id: "9-25", lesson: 9, num: 25, type: "multi", selectCount: 2,
+    question: "Hãy chỉ ra đặc điểm hình thành các dân tộc ở Châu Âu: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Sự phát triển của các dân tộc gắn liền với phong trào đấu tranh chống chủ nghĩa đế quốc giải phóng dân tộc.",
+      "Sự phát triển của các dân tộc gắn liền với quá trình cải tạo tự nhiên.",
+      "Sự phát triển của các dân tộc gắn liền với cuộc cách mạng tư sản do giai cấp tư sản lãnh đạo.",
+      "Sự phát triển của các dân tộc là quá trình liên hiệp lại với nhau thành quốc gia thống nhất"
+    ],
+    answers: [2, 3]
+  },
+  {
+    id: "9-26", lesson: 9, num: 26, type: "single",
+    question: "Theo chủ nghĩa Mác - Lênin, giải quyết vấn đề dân tộc phải dựa trên cơ sở nào?",
+    options: [
+      "Lợi ích cơ bản và lâu dài của dân tộc",
+      "Lợi ích trước mắt của dân tộc",
+      "Lợi ích của giai cấp thống trị",
+      "Lợi ích của tầng lớp trí thức"
+    ],
+    answer: 0
+  },
+  {
+    id: "9-27", lesson: 9, num: 27, type: "multi", selectCount: 2,
+    question: "Nội dung chủ yếu của cuộc đấu tranh giai cấp ở Việt Nam hiện nay là: (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Đẩy mạnh toàn diện công cuộc đổi mới và sự nghiệp công nghiệp hóa, hiện đại hóa đất nước.",
+      "Đấu tranh làm thất bại mọi âm mưu và hành động chống phá của các thế lực thù địch.",
+      "Thực hiện công bằng xã hội, chống áp bức, bất công.",
+      "Phát triển kinh tế, tạo lập cơ sở vật chất kỹ thuật."
+    ],
+    answers: [1, 2],
+    note: "Theo Giáo trình Triết học Mác - Lênin: thực hiện thắng lợi mục tiêu độc lập dân tộc và CNXH, xây dựng xã hội dân giàu, nước mạnh, dân chủ, công bằng, văn minh; thực hiện công bằng xã hội, chống áp bức, bất công; đấu tranh làm thất bại mọi âm mưu và hành động chống phá của các thế lực thù địch."
+  },
+  {
+    id: "9-28", lesson: 9, num: 28, type: "single",
+    question: "Ở các nước phương Tây, dân tộc hình thành trong xã hội nào?",
+    options: [
+      "Tư bản chủ nghĩa",
+      "Chiếm hữu nô lệ",
+      "Phong kiến",
+      "Cộng sản chủ nghĩa"
+    ],
+    answer: 0
+  },
+  {
+    id: "9-29", lesson: 9, num: 29, type: "multi", selectCount: 2,
+    question: "Một giai cấp chỉ thực sự thực hiện được quyền thống trị của nó đối với toàn thể xã hội khi nào? (Chọn 2 đáp án trả lời đúng)",
+    options: [
+      "Nắm được tư liệu sản xuất chủ yếu",
+      "Nắm được quyền lực nhà nước",
+      "Là giai cấp tiến bộ và có hệ tư tưởng khoa học",
+      "Nắm được nguồn lực tài chính trong xã hội"
+    ],
+    answers: [0, 1]
+  },
+  {
+    id: "9-30", lesson: 9, num: 30, type: "single",
+    question: "Nguyên nhân trực tiếp của sự ra đời giai cấp trong xã hội?",
+    options: [
+      "Do sự phát triển lực lượng sản xuất làm xuất hiện \"của dư\" tương đối",
+      "Do sự phân hóa giữa giàu và nghèo trong xã hội",
+      "Do sự chênh lệch về khả năng giữa các tập đoàn người",
+      "Do sự xuất hiện chế độ tư hữu về tư liệu sản xuất"
+    ],
+    answer: 3,
+    note: "Nguyên nhân sâu xa là sự phát triển của lực lượng sản xuất (năng suất lao động tăng, xuất hiện của dư); nguyên nhân trực tiếp là sự xuất hiện chế độ tư hữu về tư liệu sản xuất."
+  }
+];
+
+// ==================== QUẢN LÝ TRẠNG THÁI & LƯU TRỮ ====================
+const STORAGE_KEY = "triet_hoc_mln_progress_v1";
+const THEME_KEY = "triet_hoc_mln_theme";
+
+let state = {
+  activeLesson: 1, // 1..9 hoặc 'all' (tổng hợp)
+  searchQuery: "",
+  statusFilter: "all", // 'all' | 'unanswered' | 'wrong' | 'correct'
+  shuffledIds: null, // null hoặc mảng id đã trộn
+  progress: {} // { [questionId]: { selected: ..., submitted: true/false, isCorrect: true/false } }
+};
+
+// Tải dữ liệu đã lưu từ localStorage
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && typeof parsed === "object") {
+        state.progress = parsed;
+      }
+    }
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.classList.add("dark");
+    }
+  } catch (e) {
+    console.warn("Không thể đọc localStorage:", e);
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+  } catch (e) {
+    console.warn("Không thể lưu localStorage:", e);
+  }
+}
+
+// Chuẩn hóa chuỗi để tìm kiếm không dấu & không phân biệt hoa thường
+function normalizeText(str) {
+  return str
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d");
+}
+
+// ==================== KIỂM TRA ĐÚNG/SAI TỪNG CÂU ====================
+function evaluateQuestion(q, record) {
+  if (!record) return { answered: false, isCorrect: false };
+
+  if (q.type === "single") {
+    if (record.selected === undefined || record.selected === null) return { answered: false, isCorrect: false };
+    return { answered: true, isCorrect: record.selected === q.answer };
+  }
+
+  if (q.type === "multi") {
+    if (!record.submitted) return { answered: false, isCorrect: false };
+    const sel = Array.isArray(record.selected) ? [...record.selected].sort() : [];
+    const ans = [...q.answers].sort();
+    const isCorrect = sel.length === ans.length && sel.every((v, idx) => v === ans[idx]);
+    return { answered: true, isCorrect };
+  }
+
+  if (q.type === "tf") {
+    const selObj = record.selected || {};
+    const answeredCount = Object.keys(selObj).length;
+    if (answeredCount < q.items.length) {
+      return { answered: false, partial: answeredCount > 0, isCorrect: false };
+    }
+    const isCorrect = q.items.every((item, idx) => selObj[idx] === item.answer);
+    return { answered: true, isCorrect };
+  }
+
+  if (q.type === "match") {
+    const selObj = record.selected || {};
+    const answeredCount = Object.keys(selObj).filter(k => selObj[k] !== "").length;
+    if (answeredCount < q.pairs.length) {
+      return { answered: false, partial: answeredCount > 0, isCorrect: false };
+    }
+    const isCorrect = q.pairs.every((pair, idx) => selObj[idx] === pair.answer);
+    return { answered: true, isCorrect };
+  }
+
+  return { answered: false, isCorrect: false };
+}
+
+// ==================== CẬP NHẬT THỐNG KÊ ====================
+function updateStats(filteredQuestions) {
+  // Thống kê tổng 270 câu
+  let totalDone = 0, totalCorrect = 0, totalWrong = 0;
+  QUIZ_DATA.forEach(q => {
+    const res = evaluateQuestion(q, state.progress[q.id]);
+    if (res.answered) {
+      totalDone++;
+      if (res.isCorrect) totalCorrect++;
+      else totalWrong++;
+    }
+  });
+  const rate = totalDone > 0 ? Math.round((totalCorrect / totalDone) * 100) : 0;
+  document.getElementById("stat-done").textContent = `${totalDone}/${QUIZ_DATA.length}`;
+  document.getElementById("stat-correct").textContent = totalCorrect;
+  document.getElementById("stat-wrong").textContent = totalWrong;
+  document.getElementById("stat-rate").textContent = `${rate}%`;
+
+  // Thống kê cho bài đang chọn
+  const lessonPool = state.activeLesson === "all"
+    ? QUIZ_DATA
+    : QUIZ_DATA.filter(q => q.lesson === state.activeLesson);
+
+  let lDone = 0, lCorrect = 0, lWrong = 0;
+  lessonPool.forEach(q => {
+    const res = evaluateQuestion(q, state.progress[q.id]);
+    if (res.answered) {
+      lDone++;
+      if (res.isCorrect) lCorrect++;
+      else lWrong++;
+    }
+  });
+
+  const lessonObj = LESSONS.find(l => l.id === state.activeLesson);
+  document.getElementById("current-lesson-title").textContent = lessonObj
+    ? lessonObj.title
+    : "Tổng hợp toàn bộ 9 Bài (270 câu hỏi)";
+  document.getElementById("current-lesson-subtitle").textContent =
+    `Đang hiển thị ${filteredQuestions.length} / ${lessonPool.length} câu hỏi`;
+
+  document.getElementById("lesson-done").textContent = `${lDone}/${lessonPool.length}`;
+  document.getElementById("lesson-correct").textContent = lCorrect;
+  document.getElementById("lesson-wrong").textContent = lWrong;
+
+  const pctCorrect = lessonPool.length > 0 ? (lCorrect / lessonPool.length) * 100 : 0;
+  const pctWrong = lessonPool.length > 0 ? (lWrong / lessonPool.length) * 100 : 0;
+  document.getElementById("bar-correct").style.width = `${pctCorrect}%`;
+  document.getElementById("bar-wrong").style.width = `${pctWrong}%`;
+}
+
+// ==================== RENDER THANH CHỌN BÀI ====================
+function renderLessonTabs() {
+  const container = document.getElementById("lesson-tabs");
+  const tabs = [
+    ...LESSONS.map(l => ({ id: l.id, label: l.short })),
+    { id: "all", label: "Tất cả (270 câu)" }
+  ];
+
+  container.innerHTML = tabs.map(tab => {
+    const isActive = state.activeLesson === tab.id;
+    const pool = tab.id === "all" ? QUIZ_DATA : QUIZ_DATA.filter(q => q.lesson === tab.id);
+    let doneCount = 0;
+    pool.forEach(q => {
+      if (evaluateQuestion(q, state.progress[q.id]).answered) doneCount++;
+    });
+
+    const activeCls = isActive
+      ? "bg-brand-600 text-white shadow-sm ring-2 ring-brand-600/20"
+      : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700";
+
+    return `
+      <button data-lesson="${tab.id}" class="lesson-tab-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 ${activeCls}">
+        <span>${tab.label}</span>
+        <span class="text-[11px] px-1.5 py-0.2 rounded-md ${isActive ? "bg-white/20 text-white" : "bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400"}">
+          ${doneCount}/${pool.length}
+        </span>
+      </button>
+    `;
+  }).join("");
+
+  container.querySelectorAll(".lesson-tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.getAttribute("data-lesson");
+      state.activeLesson = val === "all" ? "all" : Number(val);
+      state.shuffledIds = null;
+      renderAll();
+    });
+  });
+}
+
+// ==================== LỌC DANH SÁCH CÂU HỎI ====================
+function getFilteredQuestions() {
+  let list = state.activeLesson === "all"
+    ? [...QUIZ_DATA]
+    : QUIZ_DATA.filter(q => q.lesson === state.activeLesson);
+
+  if (state.shuffledIds) {
+    const orderMap = new Map(state.shuffledIds.map((id, idx) => [id, idx]));
+    list.sort((a, b) => (orderMap.get(a.id) ?? 0) - (orderMap.get(b.id) ?? 0));
+  }
+
+  if (state.searchQuery.trim() !== "") {
+    const kw = normalizeText(state.searchQuery.trim());
+    list = list.filter(q => {
+      const inQ = normalizeText(q.question).includes(kw);
+      const inOpts = q.options ? q.options.some(o => normalizeText(o).includes(kw)) : false;
+      const inItems = q.items ? q.items.some(it => normalizeText(it.text).includes(kw)) : false;
+      const inPairs = q.pairs ? q.pairs.some(p => normalizeText(p.prompt).includes(kw) || normalizeText(p.answer).includes(kw)) : false;
+      return inQ || inOpts || inItems || inPairs;
+    });
+  }
+
+  if (state.statusFilter !== "all") {
+    list = list.filter(q => {
+      const res = evaluateQuestion(q, state.progress[q.id]);
+      if (state.statusFilter === "unanswered") return !res.answered;
+      if (state.statusFilter === "wrong") return res.answered && !res.isCorrect;
+      if (state.statusFilter === "correct") return res.answered && res.isCorrect;
+      return true;
+    });
+  }
+
+  return list;
+}
+
+// ==================== RENDER CÂU HỎI ====================
+function renderQuestions() {
+  const container = document.getElementById("questions-container");
+  const list = getFilteredQuestions();
+  updateStats(list);
+
+  if (list.length === 0) {
+    container.innerHTML = `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-10 text-center border border-slate-200 dark:border-slate-800">
+        <div class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 mx-auto flex items-center justify-center text-slate-400 mb-3 text-xl">🔍</div>
+        <h3 class="font-bold text-slate-800 dark:text-slate-200 mb-1">Không tìm thấy câu hỏi phù hợp</h3>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Hãy thử đổi bộ lọc trạng thái hoặc xóa từ khóa tìm kiếm.</p>
+      </div>
+    `;
+    return;
+  }
+
+  const letters = ["A", "B", "C", "D"];
+
+  container.innerHTML = list.map(q => {
+    const rec = state.progress[q.id];
+    const evalRes = evaluateQuestion(q, rec);
+
+    // Nhãn loại câu hỏi
+    let typeBadge = `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">Chọn 1 đáp án</span>`;
+    if (q.type === "multi") {
+      typeBadge = `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300">Chọn ${q.selectCount} đáp án đúng</span>`;
+    } else if (q.type === "tf") {
+      typeBadge = `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 dark:bg-purple-950/80 dark:text-purple-300">Đúng / Sai từng ý</span>`;
+    } else if (q.type === "match") {
+      typeBadge = `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 dark:bg-sky-950/80 dark:text-sky-300">Ghép nối / Điền khuyết</span>`;
+    }
+
+    // Huy hiệu trạng thái câu hỏi
+    let statusBadge = "";
+    let cardBorder = "border-slate-200 dark:border-slate-800";
+    if (evalRes.answered) {
+      if (evalRes.isCorrect) {
+        statusBadge = `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">✓ Chính xác</span>`;
+        cardBorder = "border-emerald-300 dark:border-emerald-800/80";
+      } else {
+        statusBadge = `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">✗ Chưa đúng</span>`;
+        cardBorder = "border-rose-300 dark:border-rose-800/80";
+      }
+    }
+
+    let bodyHTML = "";
+
+    // 1. DẠNG SINGLE CHOICE
+    if (q.type === "single") {
+      const hasAnswered = rec && rec.selected !== undefined && rec.selected !== null;
+      bodyHTML = `<div class="grid grid-cols-1 gap-2.5 mt-3">
+        ${q.options.map((opt, idx) => {
+          let optStyle = "bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200";
+          let iconHTML = `<span class="w-7 h-7 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center font-bold text-xs shrink-0">${letters[idx]}</span>`;
+
+          if (hasAnswered) {
+            if (idx === q.answer) {
+              optStyle = "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-medium";
+              iconHTML = `<span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0">✓</span>`;
+            } else if (idx === rec.selected && idx !== q.answer) {
+              optStyle = "bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-200";
+              iconHTML = `<span class="w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center font-bold text-xs shrink-0">✗</span>`;
+            } else {
+              optStyle = "bg-slate-50/50 dark:bg-slate-800/30 border-slate-200/70 dark:border-slate-800 text-slate-400 dark:text-slate-500";
+            }
+          }
+
+          return `
+            <button data-qid="${q.id}" data-idx="${idx}" class="single-opt-btn w-full text-left p-3 rounded-xl border transition flex items-start gap-3 ${optStyle}">
+              ${iconHTML}
+              <span class="text-sm leading-relaxed pt-0.5">${opt}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>`;
+    }
+
+    // 2. DẠNG MULTI CHOICE (CHỌN 2 HOẶC 3 ĐÁP ÁN)
+    if (q.type === "multi") {
+      const selectedArr = (rec && Array.isArray(rec.selected)) ? rec.selected : [];
+      const isSubmitted = Boolean(rec && rec.submitted);
+
+      bodyHTML = `
+        <div class="grid grid-cols-1 gap-2.5 mt-3">
+          ${q.options.map((opt, idx) => {
+            const isChecked = selectedArr.includes(idx);
+            const isRightAns = q.answers.includes(idx);
+
+            let optStyle = isChecked
+              ? "bg-indigo-50 dark:bg-indigo-950/40 border-indigo-500 text-indigo-950 dark:text-indigo-200 font-medium"
+              : "bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200";
+
+            let boxHTML = `<span class="w-6 h-6 rounded-md border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${isChecked ? "bg-indigo-600 border-indigo-600 text-white" : "bg-white dark:bg-slate-700 border-slate-300 dark:border-slate-600"}">${isChecked ? "✓" : ""}</span>`;
+
+            if (isSubmitted) {
+              if (isRightAns && isChecked) {
+                optStyle = "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-medium";
+                boxHTML = `<span class="w-6 h-6 rounded-md bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>`;
+              } else if (isRightAns && !isChecked) {
+                optStyle = "bg-amber-50 dark:bg-amber-950/40 border-amber-500 border-dashed text-amber-900 dark:text-amber-200 font-medium";
+                boxHTML = `<span class="w-6 h-6 rounded-md bg-amber-500 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">!</span>`;
+              } else if (!isRightAns && isChecked) {
+                optStyle = "bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-200";
+                boxHTML = `<span class="w-6 h-6 rounded-md bg-rose-600 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✗</span>`;
+              } else {
+                optStyle = "bg-slate-50/50 dark:bg-slate-800/30 border-slate-200/70 dark:border-slate-800 text-slate-400 dark:text-slate-500";
+              }
+            }
+
+            return `
+              <button data-qid="${q.id}" data-idx="${idx}" ${isSubmitted ? "disabled" : ""} class="multi-opt-btn w-full text-left p-3 rounded-xl border transition flex items-start gap-3 ${optStyle}">
+                ${boxHTML}
+                <span class="text-sm leading-relaxed">${opt}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs text-slate-500 dark:text-slate-400">
+            Đã chọn: <strong>${selectedArr.length}/${q.selectCount}</strong> phương án
+            ${isSubmitted ? ' • <span class="text-amber-600 dark:text-amber-400 font-medium">(Viền nét đứt màu vàng là đáp án đúng bạn chọn thiếu)</span>' : ""}
+          </span>
+          ${!isSubmitted ? `
+            <button data-qid="${q.id}" ${selectedArr.length === 0 ? "disabled" : ""} class="multi-submit-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 hover:bg-brand-700 disabled:opacity-40 disabled:pointer-events-none text-white shadow-sm transition">
+              Kiểm tra đáp án
+            </button>
+          ` : `
+            <button data-qid="${q.id}" class="retry-single-btn text-xs font-semibold text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400 underline">
+              Chọn lại câu này
+            </button>
+          `}
+        </div>
+      `;
+    }
+
+    // 3. DẠNG ĐÚNG / SAI NHIỀU Ý NHỎ
+    if (q.type === "tf") {
+      const selObj = (rec && rec.selected) ? rec.selected : {};
+      bodyHTML = `<div class="mt-3 space-y-2.5">
+        ${q.items.map((item, idx) => {
+          const userVal = selObj[idx];
+          const hasPicked = userVal === "Đúng" || userVal === "Sai";
+          const itemCorrect = hasPicked && userVal === item.answer;
+
+          let rowBg = "bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700";
+          if (hasPicked) {
+            rowBg = itemCorrect
+              ? "bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-400 dark:border-emerald-700"
+              : "bg-rose-50/70 dark:bg-rose-950/30 border-rose-400 dark:border-rose-700";
+          }
+
+          return `
+            <div class="p-3 rounded-xl border ${rowBg} flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
+              <div class="text-sm leading-relaxed flex-1">
+                <span>${item.text}</span>
+                ${hasPicked ? `
+                  <div class="mt-1 text-xs font-semibold ${itemCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}">
+                    ${itemCorrect ? "✓ Bạn chọn chính xác" : `✗ Sai — Đáp án đúng là: ${item.answer}`}
+                  </div>
+                ` : ""}
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                ${["Đúng", "Sai"].map(choice => {
+                  const isPickedThis = userVal === choice;
+                  let btnCls = "bg-white dark:bg-slate-700 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600";
+                  if (hasPicked) {
+                    if (choice === item.answer) {
+                      btnCls = "bg-emerald-600 border-emerald-600 text-white font-bold";
+                    } else if (isPickedThis) {
+                      btnCls = "bg-rose-600 border-rose-600 text-white font-bold";
+                    } else {
+                      btnCls = "bg-white/50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-400";
+                    }
+                  }
+                  return `
+                    <button data-qid="${q.id}" data-item-idx="${idx}" data-val="${choice}" class="tf-opt-btn px-3.5 py-1.5 rounded-lg border text-xs font-semibold transition ${btnCls}">
+                      ${choice}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>`;
+    }
+
+    // 4. DẠNG GHÉP NỐI / ĐIỀN KHUYẾT (DROPDOWN TRỰC QUAN)
+    if (q.type === "match") {
+      const selObj = (rec && rec.selected) ? rec.selected : {};
+      bodyHTML = `<div class="mt-3 space-y-2.5">
+        ${q.pairs.map((pair, idx) => {
+          const userVal = selObj[idx] || "";
+          const hasPicked = userVal !== "";
+          const isPairRight = hasPicked && userVal === pair.answer;
+
+          let boxStyle = "bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700";
+          if (hasPicked) {
+            boxStyle = isPairRight
+              ? "bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-400 dark:border-emerald-700"
+              : "bg-rose-50/70 dark:bg-rose-950/30 border-rose-400 dark:border-rose-700";
+          }
+
+          return `
+            <div class="p-3 rounded-xl border ${boxStyle} transition">
+              <div class="text-sm font-medium text-slate-800 dark:text-slate-200 mb-2">${pair.prompt}</div>
+              <select data-qid="${q.id}" data-pair-idx="${idx}" class="match-select w-full p-2.5 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 focus:border-brand-500 focus:outline-none cursor-pointer">
+                <option value="">-- Chọn đáp án phù hợp --</option>
+                ${q.pool.map(optText => `
+                  <option value="${optText.replace(/"/g, '&quot;')}" ${userVal === optText ? "selected" : ""}>${optText}</option>
+                `).join("")}
+              </select>
+              ${hasPicked ? `
+                <div class="mt-2 text-xs font-semibold ${isPairRight ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}">
+                  ${isPairRight ? "✓ Chính xác!" : `✗ Chưa đúng — Đáp án chuẩn: "${pair.answer}"`}
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("")}
+      </div>`;
+    }
+
+    // Giải thích bổ sung sau khi hoàn thành câu hỏi
+    const noteHTML = (evalRes.answered && q.note)
+      ? `<div class="mt-3 p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+           <strong class="font-bold">💡 Ghi chú kiến thức:</strong> ${q.note}
+         </div>`
+      : "";
+
+    return `
+      <article class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border ${cardBorder} shadow-sm transition-all animate-fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-brand-600 text-white text-xs font-bold">
+              ${state.activeLesson === "all" ? `Bài ${q.lesson} - Câu ${q.num}` : `Câu ${q.num}`}
+            </span>
+            ${typeBadge}
+          </div>
+          <div class="flex items-center gap-2">
+            ${statusBadge}
+            ${(rec && (rec.selected !== undefined)) ? `
+              <button data-qid="${q.id}" title="Làm lại câu này" class="retry-single-btn p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+              </button>
+            ` : ""}
+          </div>
+        </div>
+
+        <h3 class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white leading-relaxed whitespace-pre-line">${q.question}</h3>
+
+        ${bodyHTML}
+        ${noteHTML}
+      </article>
+    `;
+  }).join("");
+
+  bindQuestionEvents();
+}
+
+// ==================== GẮN SỰ KIỆN TƯƠNG TÁC ====================
+function bindQuestionEvents() {
+  // Single choice
+  document.querySelectorAll(".single-opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qid = btn.getAttribute("data-qid");
+      const idx = Number(btn.getAttribute("data-idx"));
+      state.progress[qid] = { selected: idx, submitted: true };
+      saveProgress();
+      renderAll();
+    });
+  });
+
+  // Multi choice toggle
+  document.querySelectorAll(".multi-opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qid = btn.getAttribute("data-qid");
+      const idx = Number(btn.getAttribute("data-idx"));
+      const q = QUIZ_DATA.find(item => item.id === qid);
+      const rec = state.progress[qid] || { selected: [], submitted: false };
+      if (rec.submitted) return;
+
+      let arr = Array.isArray(rec.selected) ? [...rec.selected] : [];
+      if (arr.includes(idx)) {
+        arr = arr.filter(i => i !== idx);
+      } else {
+        if (arr.length >= q.selectCount) {
+          arr.shift(); // Tự động bỏ lựa chọn cũ nhất nếu vượt số lượng
+        }
+        arr.push(idx);
+      }
+      state.progress[qid] = { selected: arr, submitted: false };
+      saveProgress();
+      renderQuestions();
+    });
+  });
+
+  // Multi choice submit
+  document.querySelectorAll(".multi-submit-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qid = btn.getAttribute("data-qid");
+      const rec = state.progress[qid];
+      if (!rec || !Array.isArray(rec.selected) || rec.selected.length === 0) return;
+      state.progress[qid] = { ...rec, submitted: true };
+      saveProgress();
+      renderAll();
+    });
+  });
+
+  // True/False items
+  document.querySelectorAll(".tf-opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qid = btn.getAttribute("data-qid");
+      const itemIdx = Number(btn.getAttribute("data-item-idx"));
+      const val = btn.getAttribute("data-val");
+      const rec = state.progress[qid] || { selected: {} };
+      const selObj = { ...(rec.selected || {}), [itemIdx]: val };
+      state.progress[qid] = { selected: selObj };
+      saveProgress();
+      renderAll();
+    });
+  });
+
+  // Match / Dropdown
+  document.querySelectorAll(".match-select").forEach(sel => {
+    sel.addEventListener("change", () => {
+      const qid = sel.getAttribute("data-qid");
+      const pairIdx = Number(sel.getAttribute("data-pair-idx"));
+      const val = sel.value;
+      const rec = state.progress[qid] || { selected: {} };
+      const selObj = { ...(rec.selected || {}), [pairIdx]: val };
+      state.progress[qid] = { selected: selObj };
+      saveProgress();
+      renderAll();
+    });
+  });
+
+  // Reset 1 câu
+  document.querySelectorAll(".retry-single-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qid = btn.getAttribute("data-qid");
+      delete state.progress[qid];
+      saveProgress();
+      renderAll();
+    });
+  });
+}
+
+function renderAll() {
+  renderLessonTabs();
+  renderQuestions();
+}
+
+// ==================== KHỞI TẠO & CÁC NÚT ĐIỀU KHIỂN ====================
+window.addEventListener("DOMContentLoaded", () => {
+  loadState();
+  renderAll();
+
+  // Dark / Light mode toggle
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    const isDark = document.documentElement.classList.toggle("dark");
+    try {
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    } catch (e) {}
+  });
+
+  // Tìm kiếm
+  const searchInput = document.getElementById("search-input");
+  const clearSearch = document.getElementById("clear-search");
+  searchInput.addEventListener("input", e => {
+    state.searchQuery = e.target.value;
+    clearSearch.classList.toggle("hidden", state.searchQuery === "");
+    renderQuestions();
+  });
+  clearSearch.addEventListener("click", () => {
+    state.searchQuery = "";
+    searchInput.value = "";
+    clearSearch.classList.add("hidden");
+    renderQuestions();
+  });
+
+  // Lọc trạng thái
+  document.getElementById("filter-status").addEventListener("change", e => {
+    state.statusFilter = e.target.value;
+    renderQuestions();
+  });
+
+  // Trộn ngẫu nhiên
+  document.getElementById("btn-shuffle").addEventListener("click", () => {
+    const pool = state.activeLesson === "all"
+      ? QUIZ_DATA
+      : QUIZ_DATA.filter(q => q.lesson === state.activeLesson);
+    const ids = pool.map(q => q.id);
+    for (let i = ids.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [ids[i], ids[j]] = [ids[j], ids[i]];
+    }
+    state.shuffledIds = ids;
+    renderQuestions();
+  });
+
+  // Modal xác nhận làm lại bài
+  const modal = document.getElementById("confirm-modal");
+  const modalText = document.getElementById("confirm-modal-text");
+
+  document.getElementById("btn-reset-lesson").addEventListener("click", () => {
+    modalText.textContent = state.activeLesson === "all"
+      ? "Bạn có chắc muốn xóa toàn bộ kết quả làm bài của tất cả 270 câu hỏi không?"
+      : `Bạn có chắc muốn xóa toàn bộ kết quả đã làm trong Bài ${state.activeLesson} để làm lại từ đầu không?`;
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  });
+
+  document.getElementById("modal-cancel").addEventListener("click", () => {
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  });
+
+  document.getElementById("modal-confirm").addEventListener("click", () => {
+    if (state.activeLesson === "all") {
+      state.progress = {};
+    } else {
+      QUIZ_DATA.filter(q => q.lesson === state.activeLesson).forEach(q => {
+        delete state.progress[q.id];
+      });
+    }
+    saveProgress();
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+    renderAll();
+  });
+
+  // Nút cuộn lên đầu trang
+  const scrollBtn = document.getElementById("scroll-top");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 400) {
+      scrollBtn.classList.remove("opacity-0", "pointer-events-none");
+    } else {
+      scrollBtn.classList.add("opacity-0", "pointer-events-none");
+    }
+  });
+  scrollBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+</script>
+</body>
+</html>
